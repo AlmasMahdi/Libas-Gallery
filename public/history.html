@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History | Libas Gallery</title>
+  <meta name="description" content="Libas Gallery — Unstitched menswear suits in Wash & Wear, Egyptian Cotton, Latha, Winter Karandi & Boski delivered across Pakistan." />
+  <meta property="og:title" content="Libas Gallery — Unstitched Menswear Suits" />
+  <meta property="og:description" content="Shop 4–4.5 metre unstitched menswear suitings crafted for tailors across Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/lg-monogram-sm.png" />
+  <link rel="canonical" href="/history" />
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body id="top" data-page="history" class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Announcement Bar -->
+    <div class="bg-primary text-on-primary py-gutter-sm px-gutter-md text-center">
+      <p id="announcement-text" class="font-label text-label-md tracking-wider">
+        Free delivery over PKR 10,000 · Cash on delivery across Pakistan
+      </p>
+    </div>
+
+    <!-- Sticky Site Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="w-full max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="LibasStore.openMobileMenu()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <a href="home.html" class="inline-flex items-center gap-2.5 font-headline text-headline-sm lg:text-headline-md text-on-surface tracking-wide whitespace-nowrap"><img src="images/lg-monogram-sm.png" alt="LG" class="w-7 h-7 object-contain bg-surface border border-outline-variant/60 shrink-0" /><span>LIBAS GALLERY</span></a>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="home.html#new-arrivals" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Shop</a>
+          <a href="home.html#shop-by-fabric" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Fabrics</a>
+          <a href="catalog.html" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Catalog</a>
+          <a href="home.html#shop-range" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Range</a>
+          <a href="home.html#our-story" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <button type="button" onclick="LibasStore.openSearch()" aria-label="Search fabrics" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">search</span>
+          </button>
+          <button type="button" data-account-trigger aria-expanded="false" onclick="LibasStore.toggleAccountMenu(this)" aria-label="Customer account" class="inline-flex items-center justify-center w-10 h-10 text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">person</span>
+          </button>
+          <button id="bag-trigger" type="button" onclick="LibasStore.openBagDrawer()" aria-label="Shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span id="bag-count" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-label text-label-md items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="max-w-5xl mx-auto px-gutter-md lg:px-page-margin py-section">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <p id="history-customer-meta" class="font-label text-label-md uppercase text-secondary">Customer Orders</p>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Order History</h1>
+          </div>
+          <div id="history-auth-action"></div>
+        </div>
+
+        <!-- Guest View: Sign In OR Order Lookup -->
+        <div id="guest-section" class="hidden grid-cols-1 md:grid-cols-2 gap-gutter-lg mb-gutter-xl">
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md uppercase text-secondary">Customer Account</p>
+              <h2 class="font-headline text-headline-md text-on-surface">Sign in to view all orders</h2>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Access your full Libas Gallery order history, saved shipping details, and downloadable invoices.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <a href="/signin?redirect=history.html" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase tracking-widest hover:bg-primary-container">Sign In</a>
+              <a href="/signup?redirect=history.html" class="border border-primary text-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">Create Account</a>
+            </div>
+          </div>
+
+          <form onsubmit="handleGuestLookup(event)" class="bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div>
+              <p class="font-label text-label-md uppercase text-secondary">Guest Order Lookup</p>
+              <h2 class="font-headline text-headline-md text-on-surface">Track by Order ID</h2>
+            </div>
+            <input id="lookup-order-id" type="text" required placeholder="Order ID (e.g. LG-2026-4819)" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <input id="lookup-phone" type="tel" required placeholder="Phone used at checkout" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+            <p id="lookup-error" class="hidden font-body text-body-md text-error"></p>
+            <button type="submit" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase tracking-widest hover:bg-primary-container">Find Order</button>
+          </form>
+        </div>
+
+        <!-- Signed-in Customer Tabs & Orders -->
+        <div id="orders-container" class="hidden space-y-gutter-xl">
+          <!-- Saved Shipping Profile -->
+          <div class="bg-surface-container-lowest border border-outline-variant p-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-label text-label-md uppercase text-secondary">Account Details</p>
+                <p id="profile-summary" class="font-body text-body-md text-on-surface mt-0.5">—</p>
+              </div>
+              <button type="button" onclick="toggleProfileForm()" class="border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase tracking-wider hover:border-primary transition-colors">
+                Edit Delivery Profile
+              </button>
+            </div>
+            <form id="profile-form" onsubmit="saveCustomerProfile(event)" class="hidden mt-gutter-lg pt-gutter-lg border-t border-outline-variant grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-on-surface-variant">Full Name</span>
+                <input id="prof-name" type="text" required minlength="2" class="bg-surface border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-on-surface-variant">Phone / WhatsApp</span>
+                <input id="prof-phone" type="tel" class="bg-surface border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-on-surface-variant">City</span>
+                <input id="prof-city" type="text" class="bg-surface border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-on-surface-variant">Default Street Address</span>
+                <input id="prof-address" type="text" class="bg-surface border border-outline-variant px-gutter-md py-gutter-xs font-body text-body-md focus:border-primary focus:ring-0">
+              </label>
+              <div class="sm:col-span-2 flex justify-end gap-gutter-sm">
+                <button type="button" onclick="toggleProfileForm(false)" class="border border-outline-variant px-gutter-md py-gutter-xs font-label text-label-md uppercase">Cancel</button>
+                <button type="submit" class="bg-primary text-on-primary px-gutter-lg py-gutter-xs font-label text-label-md uppercase tracking-widest hover:bg-primary-container">Save Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="w-full">
+            <div role="tablist" aria-label="Filter orders" class="flex flex-wrap items-center gap-gutter-lg sm:gap-gutter-xl border-b border-outline-variant mb-gutter-xl">
+              <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" onclick="filterOrders('all')" class="order-tab pb-gutter-sm border-b-2 border-primary text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span id="tab-all-label" class="font-label text-label-lg">All Orders (0)</span>
+              </button>
+              <button type="button" role="tab" id="tab-pending" aria-selected="false" tabindex="-1" onclick="filterOrders('pending')" class="order-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span id="tab-pending-label" class="font-label text-label-lg">In Progress (0)</span>
+              </button>
+              <button type="button" role="tab" id="tab-delivered" aria-selected="false" tabindex="-1" onclick="filterOrders('delivered')" class="order-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+                <span id="tab-delivered-label" class="font-label text-label-lg">Delivered (0)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="orders-list" class="flex flex-col gap-gutter-lg"></div>
+        </div>
+
+        <!-- Guest Lookup Result -->
+        <div id="lookup-result" class="flex flex-col gap-gutter-lg"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl pb-section border-b border-on-primary/15">
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Shop</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="catalog.html?category=wash-wear" class="hover:text-on-primary transition-colors">Wash &amp; Wear</a></li>
+              <li><a href="catalog.html?category=cotton" class="hover:text-on-primary transition-colors">Cotton &amp; Latha</a></li>
+              <li><a href="catalog.html?category=winter" class="hover:text-on-primary transition-colors">Winter Collection</a></li>
+              <li><a href="catalog.html?category=boski" class="hover:text-on-primary transition-colors">Boski-Finished</a></li>
+              <li><a href="home.html#new-arrivals" class="hover:text-on-primary transition-colors">New Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Company</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="home.html#our-story" class="hover:text-on-primary transition-colors">About Libas Gallery</a></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('guide')" class="hover:text-on-primary transition-colors text-left">Fabric Guide</button></li>
+              <li><a href="history.html" class="hover:text-on-primary transition-colors">Order History</a></li>
+              <li><a href="cart.html" class="hover:text-on-primary transition-colors">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Help</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('delivery')" class="hover:text-on-primary transition-colors text-left">Delivery</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('exchanges')" class="hover:text-on-primary transition-colors text-left">7-Day Exchanges</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('care')" class="hover:text-on-primary transition-colors text-left">How to Wash It</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('faqs')" class="hover:text-on-primary transition-colors text-left">FAQs</button></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Connect</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Instagram</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Facebook</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">WhatsApp Support</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-md uppercase text-on-primary-container">
+            © 2026 Libas Gallery. All rights reserved.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md uppercase text-on-primary-container">
+            <span>COD</span>
+            <span>JAZZCASH</span>
+            <span>EASYPAISA</span>
+            <span>BANK TRANSFER</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md border border-outline-variant">
+      <p id="toast-message" class="font-body text-body-md" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      let currentStatus = 'all';
+
+      function renderOrderCard(order) {
+        const isActive = order.status === 'pending' || order.status === 'dispatched';
+        const statusCls = isActive
+          ? 'bg-secondary-container text-on-secondary-container'
+          : 'bg-surface-container text-on-surface';
+
+        const itemsHtml = (order.items || []).map((item) => [
+          '<div class="flex items-center gap-gutter-md">',
+          '  <a href="product_details.html?id=' + encodeURIComponent(item.slug) + '" class="w-16 h-20 border border-outline-variant shrink-0 overflow-hidden bg-surface-container">',
+          '    <img src="' + LibasStore.escapeHtml(item.image) + '" alt="' + LibasStore.escapeHtml(item.shortTitle) + '" class="w-full h-full object-cover">',
+          '  </a>',
+          '  <div class="flex flex-col gap-gutter-xs min-w-0">',
+          '    <h2 class="font-headline text-headline-sm text-on-surface"><a href="product_details.html?id=' + encodeURIComponent(item.slug) + '" class="hover:text-secondary transition-colors">' + LibasStore.escapeHtml(item.shortTitle) + '</a></h2>',
+          '    <p class="font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(item.cut) + ' · ' + LibasStore.escapeHtml(item.color) + ' · Qty ' + item.qty + '</p>',
+          '    <p class="font-body text-body-md text-on-surface tabular-nums">' + LibasStore.formatPKR(item.price * item.qty) + '</p>',
+          '  </div>',
+          '</div>'
+        ].join('')).join('');
+
+        const primaryAction = isActive
+          ? '<button type="button" onclick="LibasStore.openTrackModal(\'' + LibasStore.escapeHtml(order.id) + '\')" class="border border-primary text-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Track Package</button>'
+          : '<button type="button" onclick="LibasStore.reorderOrder(\'' + LibasStore.escapeHtml(order.id) + '\')" class="border border-primary text-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Reorder Suit</button>';
+
+        const cancelAction = order.status === 'pending'
+          ? '<button type="button" onclick="handleCancelOrder(\'' + LibasStore.escapeHtml(order.id) + '\')" class="border border-error/50 text-error px-gutter-md py-gutter-sm font-label text-label-md uppercase hover:bg-error hover:text-on-error transition-colors duration-state-change">Cancel Order</button>'
+          : '';
+
+        const trackingMeta = order.trackingNumber
+          ? '      <div class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md uppercase text-on-surface-variant">Tracking</span><span class="font-body text-body-md text-secondary tabular-nums">' + LibasStore.escapeHtml((order.courier || '') + ' · #' + order.trackingNumber) + '</span></div>'
+          : '';
+
+        return [
+          '<article class="order-card lg-card lg-panel-enter bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">',
+          '  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">',
+          '    <div class="flex flex-wrap items-center gap-gutter-lg">',
+          '      <div class="flex flex-col gap-gutter-xs">',
+          '        <span class="font-label text-label-md uppercase text-on-surface-variant">Order</span>',
+          '        <span class="font-title text-title-md text-on-surface tabular-nums">#' + LibasStore.escapeHtml(order.id) + '</span>',
+          '      </div>',
+          '      <div class="flex flex-col gap-gutter-xs">',
+          '        <span class="font-label text-label-md uppercase text-on-surface-variant">Placed</span>',
+          '        <span class="font-body text-body-md text-on-surface tabular-nums">' + LibasStore.escapeHtml(order.date) + '</span>',
+          '      </div>',
+          '      <div class="flex flex-col gap-gutter-xs">',
+          '        <span class="font-label text-label-md uppercase text-on-surface-variant">Payment</span>',
+          '        <span class="font-body text-body-md text-on-surface">' + LibasStore.escapeHtml(order.payment) + '</span>',
+          '      </div>',
+          trackingMeta,
+          '    </div>',
+          '    <div class="flex items-center gap-gutter-md">',
+          '      <span class="' + statusCls + ' px-gutter-sm py-gutter-xs font-label text-label-md uppercase">' + LibasStore.escapeHtml(order.statusLabel) + '</span>',
+          '      <span class="font-title text-title-md text-on-surface tabular-nums">' + LibasStore.formatPKR(order.total) + '</span>',
+          '    </div>',
+          '  </div>',
+          '  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">' + itemsHtml + '</div>',
+          '  <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-outline-variant">',
+          '    ' + cancelAction,
+          '    ' + primaryAction,
+          '    <a href="invoice.html?order=' + encodeURIComponent(order.id) + '" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase hover:bg-primary-container transition-colors duration-state-change">View Invoice</a>',
+          '  </div>',
+          '</article>'
+        ].join('\n');
+      }
+
+      async function syncCustomerView(user) {
+        const meta = document.getElementById('history-customer-meta');
+        const actionWrap = document.getElementById('history-auth-action');
+        const guestSection = document.getElementById('guest-section');
+        const ordersContainer = document.getElementById('orders-container');
+
+        if (user) {
+          meta.textContent = user.name + (user.city ? ' · ' + user.city : '');
+          const sumEl = document.getElementById('profile-summary');
+          if (sumEl) {
+            sumEl.textContent = [user.name, user.phone, user.address, user.city].filter(Boolean).join(' · ') || user.email;
+          }
+          document.getElementById('prof-name').value = user.name || '';
+          document.getElementById('prof-phone').value = user.phone || '';
+          document.getElementById('prof-city').value = user.city || '';
+          document.getElementById('prof-address').value = user.address || '';
+          actionWrap.innerHTML = '<button type="button" onclick="LibasStore.signOut()" class="font-label text-label-lg uppercase text-on-surface border-b border-on-surface pb-gutter-xs hover:text-secondary hover:border-secondary transition-colors">Sign Out</button>';
+          guestSection.classList.add('hidden');
+          guestSection.classList.remove('grid');
+          ordersContainer.classList.remove('hidden');
+          document.getElementById('lookup-result').innerHTML = '';
+          await renderOrders();
+        } else {
+          meta.textContent = 'Account & Order Tracking';
+          actionWrap.innerHTML = '<a href="/signin?redirect=history.html" class="font-label text-label-lg uppercase text-on-surface border-b border-on-surface pb-gutter-xs hover:text-secondary hover:border-secondary transition-colors">Sign In</a>';
+          guestSection.classList.remove('hidden');
+          guestSection.classList.add('grid');
+          ordersContainer.classList.add('hidden');
+        }
+      }
+
+      async function renderOrders() {
+        const res = await LibasStore.fetchOrders(currentStatus);
+        const filtered = res.orders || [];
+        const counts = res.counts || { all: 0, pending: 0, dispatched: 0, delivered: 0 };
+        const listEl = document.getElementById('orders-list');
+        if (!listEl) return;
+
+        document.getElementById('tab-all-label').textContent = 'All Orders (' + counts.all + ')';
+        document.getElementById('tab-pending-label').textContent = 'In Progress (' + ((counts.pending || 0) + (counts.dispatched || 0)) + ')';
+        document.getElementById('tab-delivered-label').textContent = 'Delivered (' + (counts.delivered || 0) + ')';
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = [
+            '<div class="bg-surface-container-lowest border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">',
+            '  <p class="font-headline text-headline-md text-on-surface">No orders found yet</p>',
+            '  <p class="font-body text-body-md text-on-surface-variant">Once you place an order at Libas Gallery, it will appear here with tracking and invoice access.</p>',
+            '  <a href="catalog.html" class="bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary-container">Browse Fabrics</a>',
+            '</div>'
+          ].join('');
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(renderOrderCard).join('');
+      }
+
+      window.filterOrders = function (status) {
+        currentStatus = status;
+        const map = { all: 'tab-all', pending: 'tab-pending', delivered: 'tab-delivered' };
+        Object.keys(map).forEach((key) => {
+          const btn = document.getElementById(map[key]);
+          const isActive = key === status;
+          if (btn) {
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            btn.setAttribute('tabindex', isActive ? '0' : '-1');
+            btn.classList.toggle('border-primary', isActive);
+            btn.classList.toggle('text-on-surface', isActive);
+            btn.classList.toggle('border-transparent', !isActive);
+            btn.classList.toggle('text-on-surface-variant', !isActive);
+          }
+        });
+        renderOrders();
+      };
+
+      window.handleGuestLookup = async function (e) {
+        e.preventDefault();
+        const orderNumber = document.getElementById('lookup-order-id').value.trim();
+        const phone = document.getElementById('lookup-phone').value.trim();
+        const errEl = document.getElementById('lookup-error');
+        const resultEl = document.getElementById('lookup-result');
+
+        const res = await LibasStore.lookupOrder(orderNumber, phone);
+        if (!res.ok || !res.order) {
+          errEl.textContent = res.error || 'No matching order found.';
+          errEl.classList.remove('hidden');
+          resultEl.innerHTML = '';
+          return;
+        }
+        errEl.classList.add('hidden');
+        resultEl.innerHTML = renderOrderCard(res.order);
+      };
+
+      window.toggleProfileForm = function (force) {
+        const form = document.getElementById('profile-form');
+        if (!form) return;
+        const show = force !== undefined ? Boolean(force) : form.classList.contains('hidden');
+        form.classList.toggle('hidden', !show);
+        form.classList.toggle('grid', show);
+      };
+
+      window.saveCustomerProfile = async function (e) {
+        e.preventDefault();
+        const res = await LibasStore.updateProfile({
+          name: document.getElementById('prof-name').value.trim(),
+          phone: document.getElementById('prof-phone').value.trim(),
+          city: document.getElementById('prof-city').value.trim(),
+          address: document.getElementById('prof-address').value.trim()
+        });
+        if (!res.ok) {
+          return LibasStore.showToast(res.error || 'Could not save profile.');
+        }
+        window.toggleProfileForm(false);
+        syncCustomerView(res.user);
+        LibasStore.showToast('Delivery profile updated.');
+      };
+
+      window.handleCancelOrder = async function (orderId) {
+        const res = await LibasStore.cancelOrder(orderId);
+        if (!res.ok) {
+          return LibasStore.showToast(res.error || 'Could not cancel order.');
+        }
+        LibasStore.showToast('Order #' + orderId + ' cancelled and stock restored.');
+        if (LibasStore.getCurrentUser()) {
+          await renderOrders();
+        } else {
+          const resultEl = document.getElementById('lookup-result');
+          if (resultEl && res.order) resultEl.innerHTML = renderOrderCard(res.order);
+        }
+      };
+
+      LibasStore.onReady(function () {
+        syncCustomerView(LibasStore.getCurrentUser());
+        window.__onAuthChange = syncCustomerView;
+      });
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag | Libas Gallery</title>
+  <meta name="description" content="Libas Gallery — Unstitched menswear suits in Wash & Wear, Egyptian Cotton, Latha, Winter Karandi & Boski delivered across Pakistan." />
+  <meta property="og:title" content="Libas Gallery — Unstitched Menswear Suits" />
+  <meta property="og:description" content="Shop 4–4.5 metre unstitched menswear suitings crafted for tailors across Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/lg-monogram-sm.png" />
+  <link rel="canonical" href="/cart" />
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body id="top" data-page="cart" class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Announcement Bar -->
+    <div class="bg-primary text-on-primary py-gutter-sm px-gutter-md text-center">
+      <p id="announcement-text" class="font-label text-label-md tracking-wider">
+        Free delivery over PKR 10,000 · Cash on delivery across Pakistan
+      </p>
+    </div>
+
+    <!-- Sticky Site Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="w-full max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="LibasStore.openMobileMenu()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <a href="home.html" class="inline-flex items-center gap-2.5 font-headline text-headline-sm lg:text-headline-md text-on-surface tracking-wide whitespace-nowrap"><img src="images/lg-monogram-sm.png" alt="LG" class="w-7 h-7 object-contain bg-surface border border-outline-variant/60 shrink-0" /><span>LIBAS GALLERY</span></a>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="home.html#new-arrivals" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Shop</a>
+          <a href="home.html#shop-by-fabric" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Fabrics</a>
+          <a href="catalog.html" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Catalog</a>
+          <a href="home.html#shop-range" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Range</a>
+          <a href="home.html#our-story" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <button type="button" onclick="LibasStore.openSearch()" aria-label="Search fabrics" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">search</span>
+          </button>
+          <button type="button" data-account-trigger aria-expanded="false" onclick="LibasStore.toggleAccountMenu(this)" aria-label="Customer account" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">person</span>
+          </button>
+          <button id="bag-trigger" type="button" onclick="LibasStore.openBagDrawer()" aria-label="Shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span id="bag-count" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-label text-label-md items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-md uppercase text-secondary">Your Selection</p>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Shopping Bag</h1>
+          </div>
+          <a href="catalog.html" class="font-label text-label-lg uppercase text-on-surface border-b border-on-surface pb-gutter-xs self-start md:self-auto hover:text-secondary hover:border-secondary transition-colors duration-state-change">
+            Continue Shopping
+          </a>
+        </div>
+
+        <!-- Free Delivery Banner -->
+        <div class="bg-surface-container-low border border-outline-variant p-gutter-md mb-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">local_shipping</span>
+            <p id="delivery-banner-text" class="font-body text-body-md text-on-surface">
+              Free nationwide delivery on orders over PKR 10,000.
+            </p>
+          </div>
+          <span id="cart-cod-badge" class="font-label text-label-md uppercase text-secondary whitespace-nowrap">COD Eligible</span>
+        </div>
+
+        <!-- Cart Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Line Items + Checkout Panel -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <div id="cart-items-list" class="flex flex-col divide-y divide-outline-variant border-y border-outline-variant"></div>
+
+            <!-- Empty Bag State -->
+            <div id="cart-empty-state" class="hidden bg-surface-container-lowest border border-outline-variant p-gutter-xl text-center flex-col items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">shopping_bag</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Your shopping bag is empty</h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-md">
+                Browse our unstitched menswear fabrics to add a 4–4.5 metre suit cut to your bag.
+              </p>
+              <a href="catalog.html" class="bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary-container transition-colors">
+                Browse All Fabrics
+              </a>
+            </div>
+
+            <!-- Tailor / Gift Note -->
+            <label id="tailor-note-wrap" class="flex flex-col gap-gutter-xs pt-gutter-sm">
+              <span class="font-label text-label-md uppercase text-on-surface">Tailoring or Gift Note (Optional)</span>
+              <input id="tailor-note-input" type="text" oninput="LibasStore.setNote(this.value)" placeholder="e.g. Pack separately in gift boxes" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+            </label>
+
+            <!-- Checkout Form Panel -->
+            <section id="checkout-panel" aria-labelledby="checkout-heading" class="hidden lg-panel-enter bg-surface-container-lowest border border-outline-variant p-gutter-lg lg:p-gutter-xl flex-col gap-gutter-lg mt-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+                <div>
+                  <p class="font-label text-label-md uppercase text-secondary">Step 2 · Dispatch Details</p>
+                  <h2 id="checkout-heading" class="font-headline text-headline-md text-on-surface">Delivery &amp; Payment</h2>
+                </div>
+                <button type="button" onclick="toggleCheckoutPanel(false)" class="font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface underline underline-offset-4">
+                  Hide Form
+                </button>
+              </div>
+
+              <form id="checkout-form" onsubmit="submitCheckout(event)" novalidate class="flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md uppercase text-on-surface">Full Name *</span>
+                    <input id="co-name" type="text" required placeholder="Recipient full name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md uppercase text-on-surface">Phone / WhatsApp *</span>
+                    <input id="co-phone" type="tel" required placeholder="+92 3XX XXXXXXX" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase text-on-surface">Email (for order updates)</span>
+                  <input id="co-email" type="email" placeholder="you@example.com" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md uppercase text-on-surface">Street Address *</span>
+                  <input id="co-address" type="text" required placeholder="House, street, sector or block" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md uppercase text-on-surface">City / Town *</span>
+                    <input id="co-city" type="text" required list="pk-cities-list" placeholder="e.g. Lahore, Karachi, Hyderabad..." value="Lahore, Punjab" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+                    <datalist id="pk-cities-list">
+                      <option value="Lahore, Punjab"></option>
+                      <option value="Karachi, Sindh"></option>
+                      <option value="Islamabad, ICT"></option>
+                      <option value="Rawalpindi, Punjab"></option>
+                      <option value="Faisalabad, Punjab"></option>
+                      <option value="Multan, Punjab"></option>
+                      <option value="Peshawar, KP"></option>
+                      <option value="Sialkot, Punjab"></option>
+                      <option value="Gujranwala, Punjab"></option>
+                      <option value="Quetta, Balochistan"></option>
+                      <option value="Hyderabad, Sindh"></option>
+                      <option value="Abbottabad, KP"></option>
+                      <option value="Bahawalpur, Punjab"></option>
+                      <option value="Gujrat, Punjab"></option>
+                      <option value="Sargodha, Punjab"></option>
+                      <option value="Sukkur, Sindh"></option>
+                      <option value="Mardan, KP"></option>
+                      <option value="Wah Cantt, Punjab"></option>
+                      <option value="Sahiwal, Punjab"></option>
+                      <option value="Rahim Yar Khan, Punjab"></option>
+                      <option value="Jhelum, Punjab"></option>
+                      <option value="Mirpur, AJK"></option>
+                      <option value="Muzaffarabad, AJK"></option>
+                    </datalist>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md uppercase text-on-surface">Payment Method</span>
+                    <select id="co-payment" onchange="togglePaymentReference()" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                      <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                      <option value="JazzCash">JazzCash Advance Transfer</option>
+                      <option value="Easypaisa">Easypaisa Advance Transfer</option>
+                      <option value="Bank Transfer">Bank / IBFT Transfer</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div id="co-payment-ref-wrap" class="hidden flex-col gap-gutter-sm bg-surface-container-low border border-outline-variant p-gutter-md lg-panel-enter">
+                  <div id="co-payment-account-box" class="bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs"></div>
+                  <p id="co-payment-instructions" class="font-body text-body-md text-on-surface-variant">
+                    Transfer your order total via mobile wallet or IBFT and enter the Transaction Reference / TID below so our team can verify and dispatch promptly.
+                  </p>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md uppercase text-on-surface">Transaction Reference / TID *</span>
+                    <input id="co-payment-ref" type="text" maxlength="80" placeholder="e.g. TID-987654321 or Bank Ref" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+                  </label>
+                </div>
+
+                <p id="co-error" class="hidden font-body text-body-md text-error" role="alert"></p>
+
+                <div class="pt-gutter-sm flex flex-col sm:flex-row items-center justify-between gap-gutter-md border-t border-outline-variant">
+                  <p class="font-body text-body-md text-on-surface-variant">
+                    Dispatched in 2–4 working days nationwide.
+                  </p>
+                  <button id="place-order-btn" type="submit" class="w-full sm:w-auto bg-primary text-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change">
+                    Place Order
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right: Order Summary -->
+          <aside class="lg:col-span-4 bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg lg:sticky lg:top-28">
+            <h2 class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-sm">
+              Order Summary
+            </h2>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+                <span id="summary-subtotal" class="font-title text-title-md text-on-surface tabular-nums">PKR 0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-on-surface-variant">Delivery</span>
+                <span id="summary-delivery" class="font-body text-body-md text-secondary tabular-nums">—</span>
+              </div>
+              <div id="discount-row" class="hidden items-center justify-between">
+                <div class="flex items-center gap-gutter-xs">
+                  <span id="discount-label" class="font-body text-body-md text-secondary">Promo</span>
+                  <button type="button" onclick="removePromo()" aria-label="Remove promo code" class="font-label text-label-md uppercase text-on-surface-variant hover:text-error underline">Remove</button>
+                </div>
+                <span id="summary-discount" class="font-body text-body-md text-secondary tabular-nums">-PKR 0</span>
+              </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+              <form onsubmit="applyPromo(event)" class="flex gap-gutter-xs">
+                <label for="promo-input" class="sr-only">Promo code</label>
+                <input id="promo-input" type="text" placeholder="Enter promo code" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+                <button type="submit" class="border border-primary text-primary px-gutter-md py-gutter-sm font-label text-label-md uppercase hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span>Apply</span>
+                </button>
+              </form>
+              <p id="promo-feedback" class="hidden font-body text-body-md text-error"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span class="font-title text-title-md text-on-surface">Total</span>
+              <span id="summary-total" class="font-headline text-headline-md text-on-surface tabular-nums">PKR 0</span>
+            </div>
+
+            <button id="checkout-trigger-btn" type="button" onclick="toggleCheckoutPanel(true)" class="lg-btn-sheen w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed">
+              <span class="font-label text-label-lg">Proceed to Checkout</span>
+            </button>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs text-on-surface-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">payments</span>
+                <span id="cart-pay-methods-note" class="font-body text-body-md">Cash on Delivery, JazzCash, Easypaisa, or Bank Transfer</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-secondary shrink-0" aria-hidden="true">verified_user</span>
+                <span class="font-body text-body-md">7-day exchange on unopened, uncut suits</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Recommended Fabrics from MongoDB -->
+      <section id="cart-recommended-section" class="hidden bg-surface-container-low border-t border-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md uppercase text-secondary">Complete Your Order</p>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Add Another Suit</h2>
+            </div>
+            <a href="catalog.html" class="font-label text-label-lg uppercase text-on-surface border-b border-on-surface pb-gutter-xs self-start md:self-auto hover:text-secondary hover:border-secondary transition-colors">
+              Full Catalog →
+            </a>
+          </div>
+
+          <div id="cart-recommended-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl pb-section border-b border-on-primary/15">
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Shop</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="catalog.html?category=wash-wear" class="hover:text-on-primary transition-colors">Wash &amp; Wear</a></li>
+              <li><a href="catalog.html?category=cotton" class="hover:text-on-primary transition-colors">Cotton &amp; Latha</a></li>
+              <li><a href="catalog.html?category=winter" class="hover:text-on-primary transition-colors">Winter Collection</a></li>
+              <li><a href="catalog.html?category=boski" class="hover:text-on-primary transition-colors">Boski-Finished</a></li>
+              <li><a href="home.html#new-arrivals" class="hover:text-on-primary transition-colors">New Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Company</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="home.html#our-story" class="hover:text-on-primary transition-colors">About Libas Gallery</a></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('guide')" class="hover:text-on-primary transition-colors text-left">Fabric Guide</button></li>
+              <li><a href="history.html" class="hover:text-on-primary transition-colors">Order History</a></li>
+              <li><a href="cart.html" class="hover:text-on-primary transition-colors">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Help</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('delivery')" class="hover:text-on-primary transition-colors text-left">Delivery</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('exchanges')" class="hover:text-on-primary transition-colors text-left">7-Day Exchanges</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('care')" class="hover:text-on-primary transition-colors text-left">How to Wash It</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('faqs')" class="hover:text-on-primary transition-colors text-left">FAQs</button></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Connect</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Instagram</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Facebook</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">WhatsApp Support</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-md uppercase text-on-primary-container">
+            © 2026 Libas Gallery. All rights reserved.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md uppercase text-on-primary-container">
+            <span>COD</span>
+            <span>JAZZCASH</span>
+            <span>EASYPAISA</span>
+            <span>BANK TRANSFER</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md border border-outline-variant">
+      <p id="toast-message" class="font-body text-body-md" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      function renderCartPage() {
+        const totals = LibasStore.getCart();
+        const cart = totals.items || [];
+        const listEl = document.getElementById('cart-items-list');
+        const emptyEl = document.getElementById('cart-empty-state');
+        const noteWrap = document.getElementById('tailor-note-wrap');
+        const checkoutBtn = document.getElementById('checkout-trigger-btn');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+        const threshold = Number(totals.freeDeliveryThreshold) || 10000;
+
+        if (listEl) {
+          if (cart.length === 0) {
+            listEl.innerHTML = '';
+            listEl.classList.add('hidden');
+            if (emptyEl) {
+              emptyEl.classList.remove('hidden');
+              emptyEl.classList.add('flex');
+            }
+            if (noteWrap) noteWrap.classList.add('hidden');
+            toggleCheckoutPanel(false);
+          } else {
+            listEl.classList.remove('hidden');
+            if (emptyEl) {
+              emptyEl.classList.add('hidden');
+              emptyEl.classList.remove('flex');
+            }
+            if (noteWrap) noteWrap.classList.remove('hidden');
+
+            listEl.innerHTML = cart.map((item, idx) => [
+              '<article class="py-gutter-lg flex flex-col sm:flex-row gap-gutter-lg">',
+              '  <a href="product_details.html?id=' + encodeURIComponent(item.slug) + '" class="w-28 sm:w-32 aspect-[3/4] bg-surface-container overflow-hidden border border-outline-variant shrink-0">',
+              '    <img src="' + LibasStore.escapeHtml(item.image) + '" alt="' + LibasStore.escapeHtml(item.shortTitle) + '" class="w-full h-full object-cover">',
+              '  </a>',
+              '  <div class="flex-1 flex flex-col justify-between gap-gutter-md">',
+              '    <div class="flex items-start justify-between gap-gutter-md">',
+              '      <div class="flex flex-col gap-gutter-xs">',
+              '        <span class="font-label text-label-md uppercase text-secondary">' + LibasStore.escapeHtml(item.quality) + '</span>',
+              '        <h2 class="font-headline text-headline-sm text-on-surface"><a href="product_details.html?id=' + encodeURIComponent(item.slug) + '" class="hover:text-secondary transition-colors">' + LibasStore.escapeHtml(item.title) + '</a></h2>',
+              '        <p class="font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(item.color) + ' · ' + LibasStore.escapeHtml(item.cut) + ' Unstitched</p>',
+              '      </div>',
+              '      <p class="font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">' + LibasStore.formatPKR(item.price * item.qty) + '</p>',
+              '    </div>',
+              '    <div class="flex items-center justify-between gap-gutter-md">',
+              '      <div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest">',
+              '        <button type="button" onclick="window.__cartQty(' + idx + ', -1)" aria-label="Decrease quantity" class="w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">',
+              '          <span class="material-symbols-outlined text-title-md">remove</span>',
+              '        </button>',
+              '        <span class="w-10 text-center font-body text-body-md text-on-surface tabular-nums">' + item.qty + '</span>',
+              '        <button type="button" onclick="window.__cartQty(' + idx + ', 1)" aria-label="Increase quantity" class="w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors">',
+              '          <span class="material-symbols-outlined text-title-md">add</span>',
+              '        </button>',
+              '      </div>',
+              '      <button type="button" onclick="window.__cartRemove(' + idx + ')" class="font-label text-label-md uppercase text-on-surface-variant hover:text-error underline underline-offset-4 transition-colors">Remove</button>',
+              '    </div>',
+              '  </div>',
+              '</article>'
+            ].join('\n')).join('');
+          }
+        }
+
+        document.getElementById('summary-subtotal').textContent = LibasStore.formatPKR(totals.subtotal);
+        document.getElementById('summary-delivery').textContent = totals.subtotal === 0
+          ? '—'
+          : (totals.delivery === 0 ? 'Free' : LibasStore.formatPKR(totals.delivery));
+        document.getElementById('summary-total').textContent = LibasStore.formatPKR(totals.total);
+
+        if (placeOrderBtn) {
+          placeOrderBtn.textContent = 'Place Order — ' + LibasStore.formatPKR(totals.total);
+        }
+
+        const discountRow = document.getElementById('discount-row');
+        if (discountRow) {
+          const showDiscount = Boolean(totals.promoCode && totals.discount > 0);
+          discountRow.classList.toggle('hidden', !showDiscount);
+          discountRow.classList.toggle('flex', showDiscount);
+          if (showDiscount) {
+            document.getElementById('discount-label').textContent = 'Promo (' + totals.promoCode + ')';
+            document.getElementById('summary-discount').textContent = '-' + LibasStore.formatPKR(totals.discount);
+          }
+        }
+
+        const promoInput = document.getElementById('promo-input');
+        if (promoInput && totals.promoCode && !promoInput.value) {
+          promoInput.value = totals.promoCode;
+        }
+
+        const banner = document.getElementById('delivery-banner-text');
+        if (banner) {
+          if (totals.subtotal === 0) {
+            banner.textContent = 'Free nationwide delivery on orders over ' + LibasStore.formatPKR(threshold) + '.';
+          } else if (totals.delivery === 0) {
+            banner.textContent = 'You have unlocked free nationwide delivery.';
+          } else {
+            banner.textContent = 'Add ' + LibasStore.formatPKR(threshold - totals.subtotal) + ' more to unlock free nationwide delivery.';
+          }
+        }
+
+        if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+        syncPaymentOptions();
+        togglePaymentReference();
+      }
+
+      function renderRecommended() {
+        const sec = document.getElementById('cart-recommended-section');
+        const grid = document.getElementById('cart-recommended-grid');
+        if (!sec || !grid) return;
+
+        const cartSlugs = new Set((LibasStore.getCart().items || []).map((i) => i.slug));
+        const rec = LibasStore.PRODUCTS.filter((p) => !cartSlugs.has(p.slug)).slice(0, 4);
+        if (rec.length === 0) {
+          sec.classList.add('hidden');
+          return;
+        }
+        sec.classList.remove('hidden');
+        grid.innerHTML = rec.map((p) => {
+          const pStock = (p.colors || []).reduce((s, c) => s + (Number(c.stock) || 0), 0);
+          return [
+            '<article class="lg-card group flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-none overflow-hidden">',
+            '  <div>',
+            '    <a href="product_details.html?id=' + encodeURIComponent(p.slug) + '" class="block relative aspect-[3/4] bg-surface-container overflow-hidden">',
+            '      <img src="' + LibasStore.escapeHtml((p.images && p.images[0]) || '') + '" alt="' + LibasStore.escapeHtml(p.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-image-reveal ease-image-reveal">',
+            '    </a>',
+            '    <div class="p-gutter-md flex flex-col gap-gutter-xs">',
+            '      <span class="font-label text-label-md uppercase text-secondary">' + LibasStore.escapeHtml(p.quality) + '</span>',
+            '      <h3 class="font-headline text-headline-sm text-on-surface"><a href="product_details.html?id=' + encodeURIComponent(p.slug) + '" class="hover:text-secondary transition-colors">' + LibasStore.escapeHtml(p.title) + '</a></h3>',
+            '      <p class="font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(p.subtitle) + '</p>',
+            '      <p class="font-title text-title-md text-on-surface tabular-nums">' + LibasStore.formatPKR(p.price) + '</p>',
+            '    </div>',
+            '  </div>',
+            '  <div class="px-gutter-md pb-gutter-md">',
+            '    <button type="button" ' + (pStock <= 0 ? 'disabled ' : '') + 'onclick="window.__addRecItem(\'' + LibasStore.escapeHtml(p.slug) + '\')" class="lg-btn-sheen w-full bg-primary text-on-primary py-gutter-sm px-gutter-md font-label text-label-lg uppercase hover:bg-primary-container transition-colors duration-state-change disabled:opacity-40">',
+            '      <span>' + (pStock <= 0 ? 'Sold Out' : 'Add to Bag') + '</span>',
+            '    </button>',
+            '  </div>',
+            '</article>'
+          ].join('\n');
+        }).join('');
+      }
+
+      window.__cartQty = async function (idx, delta) {
+        await LibasStore.updateCartItemQty(idx, delta);
+        renderCartPage();
+      };
+
+      window.__cartRemove = async function (idx) {
+        await LibasStore.removeCartItem(idx);
+        renderCartPage();
+        renderRecommended();
+      };
+
+      window.__addRecItem = async function (slug) {
+        await LibasStore.addItemToCart({ id: slug });
+        renderCartPage();
+        renderRecommended();
+      };
+
+      window.applyPromo = async function (e) {
+        e.preventDefault();
+        const input = document.getElementById('promo-input');
+        const feedback = document.getElementById('promo-feedback');
+        const code = input ? input.value.trim().toUpperCase() : '';
+        const res = await LibasStore.applyPromo(code);
+        if (res.ok) {
+          if (feedback) feedback.classList.add('hidden');
+          renderCartPage();
+          LibasStore.showToast('Promo code ' + code + ' applied.');
+        } else {
+          if (feedback) {
+            feedback.textContent = res.error || 'Invalid promo code.';
+            feedback.classList.remove('hidden');
+          }
+        }
+      };
+
+      window.removePromo = async function () {
+        await LibasStore.clearPromo();
+        const input = document.getElementById('promo-input');
+        if (input) input.value = '';
+        renderCartPage();
+        LibasStore.showToast('Promo code removed.');
+      };
+
+      window.toggleCheckoutPanel = function (show) {
+        const panel = document.getElementById('checkout-panel');
+        if (!panel) return;
+        const items = LibasStore.getCart().items || [];
+        if (show && items.length === 0) {
+          LibasStore.showToast('Add a suit to your bag before checking out.');
+          return;
+        }
+        panel.classList.toggle('hidden', !show);
+        panel.classList.toggle('flex', show);
+        if (show) {
+          prefillCheckout();
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      function prefillCheckout() {
+        const user = LibasStore.getCurrentUser();
+        if (!user) return;
+        const nameEl = document.getElementById('co-name');
+        const phoneEl = document.getElementById('co-phone');
+        const emailEl = document.getElementById('co-email');
+        const addrEl = document.getElementById('co-address');
+        const cityEl = document.getElementById('co-city');
+        if (nameEl && !nameEl.value) nameEl.value = user.name || '';
+        if (phoneEl && !phoneEl.value) phoneEl.value = user.phone || '';
+        if (emailEl && !emailEl.value) emailEl.value = user.email || '';
+        if (addrEl && !addrEl.value) addrEl.value = user.address || '';
+        if (cityEl && user.city) cityEl.value = user.city;
+      }
+
+      window.__copyPaymentDetail = function (val, label) {
+        if (!val) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(
+            () => LibasStore.showToast(label + ' copied.'),
+            () => LibasStore.showToast(label + ': ' + val)
+          );
+        } else {
+          LibasStore.showToast(label + ': ' + val);
+        }
+      };
+
+      function syncPaymentOptions() {
+        const select = document.getElementById('co-payment');
+        if (!select) return;
+        const pa = (LibasStore.getSettings() || {}).paymentAccounts || {};
+        const availability = {
+          'Cash on Delivery': pa.codEnabled !== false,
+          JazzCash: !pa.jazzcash || pa.jazzcash.enabled !== false,
+          Easypaisa: !pa.easypaisa || pa.easypaisa.enabled !== false,
+          'Bank Transfer': !pa.bankTransfer || pa.bankTransfer.enabled !== false
+        };
+        let firstAvailable = '';
+        Array.from(select.options).forEach((opt) => {
+          const allowed = availability[opt.value] !== false;
+          opt.disabled = !allowed;
+          opt.hidden = !allowed;
+          if (allowed && !firstAvailable) firstAvailable = opt.value;
+        });
+        if (availability[select.value] === false && firstAvailable) {
+          select.value = firstAvailable;
+        }
+        const codBadge = document.getElementById('cart-cod-badge');
+        if (codBadge) {
+          codBadge.textContent = availability['Cash on Delivery'] ? 'COD Eligible' : 'Online Payment';
+        }
+        const methodsNote = document.getElementById('cart-pay-methods-note');
+        if (methodsNote) {
+          const activeNames = Object.keys(availability).filter((k) => availability[k]);
+          methodsNote.textContent = activeNames.length ? activeNames.join(', ') : 'Payment options';
+        }
+      }
+
+      function renderDetailCopyRow(label, value) {
+        if (!value) return '';
+        return [
+          '<div class="flex flex-wrap items-center justify-between gap-gutter-xs py-gutter-xs border-b border-outline-variant/60 last:border-b-0">',
+          '  <div>',
+          '    <span class="font-label text-label-md uppercase text-on-surface-variant block">' + LibasStore.escapeHtml(label) + '</span>',
+          '    <span class="font-title text-title-md text-on-surface tabular-nums select-all">' + LibasStore.escapeHtml(value) + '</span>',
+          '  </div>',
+          '  <button type="button" onclick="window.__copyPaymentDetail(\'' + LibasStore.escapeHtml(value) + '\', \'' + LibasStore.escapeHtml(label) + '\')" class="border border-outline-variant px-gutter-sm py-gutter-xs font-label text-label-md uppercase text-on-surface hover:border-primary hover:bg-surface-container-low transition-colors">Copy</button>',
+          '</div>'
+        ].join('');
+      }
+
+      window.togglePaymentReference = function () {
+        const select = document.getElementById('co-payment');
+        const wrap = document.getElementById('co-payment-ref-wrap');
+        const box = document.getElementById('co-payment-account-box');
+        const inst = document.getElementById('co-payment-instructions');
+        if (!select || !wrap) return;
+        const payment = select.value;
+        const isAdvance = payment !== 'Cash on Delivery';
+        wrap.classList.toggle('hidden', !isAdvance);
+        wrap.classList.toggle('flex', isAdvance);
+        if (!isAdvance) return;
+
+        const settings = LibasStore.getSettings() || {};
+        const pa = settings.paymentAccounts || {};
+        const totals = LibasStore.getCart() || { total: 0 };
+        const support = settings.whatsappNumber || settings.supportPhone;
+
+        let rows = '';
+        if (payment === 'JazzCash' && pa.jazzcash) {
+          rows = renderDetailCopyRow('Account Title', pa.jazzcash.title) +
+            renderDetailCopyRow('JazzCash Account / Mobile #', pa.jazzcash.number);
+        } else if (payment === 'Easypaisa' && pa.easypaisa) {
+          rows = renderDetailCopyRow('Account Title', pa.easypaisa.title) +
+            renderDetailCopyRow('Easypaisa Account / Mobile #', pa.easypaisa.number);
+        } else if (payment === 'Bank Transfer' && pa.bankTransfer) {
+          rows = renderDetailCopyRow('Bank Name', pa.bankTransfer.bankName) +
+            renderDetailCopyRow('Account Title', pa.bankTransfer.accountTitle) +
+            renderDetailCopyRow('Account Number', pa.bankTransfer.accountNumber) +
+            renderDetailCopyRow('IBAN', pa.bankTransfer.iban);
+        }
+
+        if (box) {
+          if (rows) {
+            box.innerHTML = [
+              '<div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-outline-variant">',
+              '  <span class="font-label text-label-md uppercase text-secondary">' + LibasStore.escapeHtml(payment) + ' Receiving Details</span>',
+              '  <span class="font-title text-title-md text-on-surface tabular-nums">Send ' + LibasStore.formatPKR(totals.total) + '</span>',
+              '</div>',
+              rows
+            ].join('');
+          } else {
+            box.innerHTML = '<p class="font-body text-body-md text-on-surface-variant">Amount Due: <strong class="text-on-surface tabular-nums">' +
+              LibasStore.formatPKR(totals.total) + '</strong>' +
+              (support ? ' · Confirm transfer account via helpline/WhatsApp: <strong class="text-on-surface">' + LibasStore.escapeHtml(support) + '</strong>' : ' · Receiving details will be confirmed on dispatch helpline.') +
+              '</p>';
+          }
+        }
+
+        if (inst) {
+          inst.textContent = pa.instructions
+            ? pa.instructions
+            : 'Transfer your order total via ' + payment + (support ? ' (Helpline: ' + support + ')' : '') + ' and enter the Transaction Reference / TID below so we can verify and dispatch promptly.';
+        }
+      };
+
+      window.submitCheckout = async function (e) {
+        e.preventDefault();
+        const name = (document.getElementById('co-name').value || '').trim();
+        const phone = (document.getElementById('co-phone').value || '').trim();
+        const email = (document.getElementById('co-email').value || '').trim();
+        const address = (document.getElementById('co-address').value || '').trim();
+        const city = (document.getElementById('co-city').value || '').trim();
+        const payment = document.getElementById('co-payment').value;
+        const paymentReference = (document.getElementById('co-payment-ref').value || '').trim();
+        const note = (document.getElementById('tailor-note-input').value || '').trim();
+        const errorEl = document.getElementById('co-error');
+
+        if (!name || phone.replace(/\D+/g, '').length < 10 || !address || !city) {
+          if (errorEl) {
+            errorEl.textContent = 'Please enter your full name, valid 10-digit phone number, street address, and city.';
+            errorEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (payment !== 'Cash on Delivery' && paymentReference.length < 4) {
+          if (errorEl) {
+            errorEl.textContent = 'Please enter your Transaction Reference / TID for ' + payment + '.';
+            errorEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (errorEl) errorEl.classList.add('hidden');
+
+        const result = await LibasStore.placeOrder({
+          name,
+          phone,
+          email,
+          address,
+          city,
+          payment,
+          paymentReference,
+          note
+        });
+
+        if (!result.ok) {
+          if (errorEl) {
+            errorEl.textContent = result.error;
+            errorEl.classList.remove('hidden');
+          }
+          return;
+        }
+
+        window.location.href = 'invoice.html?order=' + encodeURIComponent(result.order.id);
+      };
+
+      LibasStore.onReady(function () {
+        const noteEl = document.getElementById('tailor-note-input');
+        if (noteEl) noteEl.value = LibasStore.getCart().note || '';
+        renderCartPage();
+        renderRecommended();
+        window.__onCartUpdated = renderCartPage;
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('checkout') === '1' && (LibasStore.getCart().items || []).length > 0) {
+          toggleCheckoutPanel(true);
+        }
+      });
+    })();
+  </script>
+</body></html>

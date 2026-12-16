@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Libas Gallery</title>
+  <meta name="description" content="Libas Gallery — Unstitched menswear suits in Wash & Wear, Egyptian Cotton, Latha, Winter Karandi & Boski delivered across Pakistan." />
+  <meta property="og:title" content="Libas Gallery — Unstitched Menswear Suits" />
+  <meta property="og:description" content="Shop 4–4.5 metre unstitched menswear suitings crafted for tailors across Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/lg-monogram-sm.png" />
+  <link rel="canonical" href="/signin" />
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="signin" data-minimal-shell="true" class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Auth Header -->
+    <header class="w-full border-b border-outline-variant bg-surface py-gutter-lg px-gutter-md lg:px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-3 items-center">
+        <a href="home.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors justify-self-start">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Back to Store</span>
+        </a>
+        <a href="home.html" class="inline-flex items-center gap-2.5 font-headline text-headline-sm lg:text-headline-md text-on-surface tracking-wide justify-self-center whitespace-nowrap"><img src="images/lg-monogram-sm.png" alt="LG" class="w-7 h-7 object-contain bg-surface border border-outline-variant/60 shrink-0" /><span>LIBAS GALLERY</span></a>
+        <div class="justify-self-end">
+          <a href="catalog.html" class="font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors">Catalog</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-section">
+      <div class="lg-panel-enter w-full max-w-md bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <p class="font-label text-label-md uppercase text-secondary">Customer Account</p>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Sign In</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Track your unstitched orders and saved tailoring notes.
+          </p>
+        </div>
+
+        <form id="signin-form" onsubmit="handleSignIn(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">Email address</span>
+            <input id="signin-email" type="email" required placeholder="you@example.com" inputmode="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="signin-password" class="font-label text-label-md uppercase text-on-surface">Password</label>
+              <button type="button" onclick="toggleForgotBox()" class="font-body text-body-md text-secondary hover:text-on-surface underline underline-offset-4">Forgot password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="signin-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none pl-gutter-md pr-12 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+              <button type="button" onclick="togglePassword('signin-password', 'signin-eye')" aria-label="Toggle password visibility" class="absolute right-0 w-10 h-10 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+                <span id="signin-eye" class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Forgot Password Panel -->
+          <div id="forgot-panel" class="hidden bg-surface-container-low border border-outline-variant p-gutter-md flex-col gap-gutter-sm">
+            <p class="font-body text-body-md text-on-surface">Enter your account email to request a password reset.</p>
+            <div class="flex gap-gutter-xs">
+              <input id="forgot-email" type="email" placeholder="you@example.com" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <button type="button" onclick="sendResetLink()" class="bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-md uppercase">Send</button>
+            </div>
+          </div>
+
+          <p id="signin-error" class="hidden font-body text-body-md text-error" role="alert"></p>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change mt-gutter-xs">
+            <span class="font-label text-label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Set New Password Form (when ?resetToken=... is in URL) -->
+        <form id="reset-form" onsubmit="handleResetPassword(event)" class="hidden flex-col gap-gutter-md">
+          <div class="bg-surface-container-low border border-outline-variant p-gutter-md font-body text-body-md text-on-surface-variant">
+            Enter a new password (minimum 8 characters) to complete recovery of your Libas Gallery account.
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">New Password</span>
+            <input id="reset-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">Confirm New Password</span>
+            <input id="reset-confirm" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter new password" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </label>
+          <p id="reset-error" class="hidden font-body text-body-md text-error" role="alert"></p>
+          <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change">
+            <span class="font-label text-label-lg">Update Password</span>
+          </button>
+          <a href="sign%20in.html" class="text-center font-body text-body-md text-secondary underline underline-offset-4">Back to Sign In</a>
+        </form>
+
+        <div class="flex flex-col gap-gutter-xs text-center pt-gutter-sm border-t border-outline-variant">
+          <p class="font-body text-body-md text-on-surface-variant">
+            New to Libas Gallery?
+            <a href="/signup" class="text-on-surface font-semibold underline underline-offset-4 hover:text-secondary">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Auth Footer -->
+    <footer class="py-gutter-lg px-gutter-md text-center border-t border-outline-variant">
+      <p class="font-label text-label-md uppercase text-on-surface-variant">
+        © 2026 Libas Gallery. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md border border-outline-variant">
+      <p id="toast-message" class="font-body text-body-md" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function getRedirectTarget() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('redirect') || 'history.html').trim();
+      return /^[a-zA-Z0-9_%-]+\.html(?:[?#].*)?$/.test(raw) ? raw : 'history.html';
+    }
+
+    function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input || !icon) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+    }
+
+    function toggleForgotBox() {
+      const box = document.getElementById('forgot-panel');
+      if (!box) return;
+      const show = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !show);
+      box.classList.toggle('flex', show);
+    }
+
+    async function sendResetLink() {
+      const email = (document.getElementById('forgot-email').value || '').trim();
+      if (!email) {
+        LibasStore.showToast('Please enter your email address first.');
+        return;
+      }
+      const res = await LibasStore.forgotPassword(email);
+      LibasStore.showToast(res.message || res.error || 'Request processed.');
+      if (res.ok) toggleForgotBox();
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value;
+      const password = document.getElementById('signin-password').value;
+      const errEl = document.getElementById('signin-error');
+
+      const result = await LibasStore.signInUser(email, password);
+      if (!result.ok) {
+        if (errEl) {
+          errEl.textContent = result.error;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (errEl) errEl.classList.add('hidden');
+      LibasStore.showToast('Signed in as ' + result.user.name + '.');
+      setTimeout(() => { window.location.href = getRedirectTarget(); }, 450);
+    }
+
+    async function handleResetPassword(e) {
+      e.preventDefault();
+      const params = new URLSearchParams(window.location.search);
+      const token = (params.get('resetToken') || '').trim();
+      const password = document.getElementById('reset-password').value;
+      const confirm = document.getElementById('reset-confirm').value;
+      const errEl = document.getElementById('reset-error');
+      errEl.classList.add('hidden');
+
+      if (password !== confirm) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const res = await LibasStore.resetPassword(token, password);
+      if (!res.ok) {
+        errEl.textContent = res.error || 'Could not reset password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      LibasStore.showToast(res.message || 'Password updated. Please sign in.');
+      setTimeout(() => { window.location.href = 'sign%20in.html'; }, 800);
+    }
+
+    (function checkResetTokenMode() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.get('resetToken')) return;
+      const signInForm = document.getElementById('signin-form');
+      const resetForm = document.getElementById('reset-form');
+      if (signInForm) signInForm.classList.add('hidden');
+      if (resetForm) {
+        resetForm.classList.remove('hidden');
+        resetForm.classList.add('flex');
+      }
+    })();
+  </script>
+</body></html>

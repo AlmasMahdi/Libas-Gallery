@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Libas Gallery</title>
+  <meta name="description" content="Libas Gallery — Unstitched menswear suits in Wash & Wear, Egyptian Cotton, Latha, Winter Karandi & Boski delivered across Pakistan." />
+  <meta property="og:title" content="Libas Gallery — Unstitched Menswear Suits" />
+  <meta property="og:description" content="Shop 4–4.5 metre unstitched menswear suitings crafted for tailors across Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/lg-monogram-sm.png" />
+  <link rel="canonical" href="/signup" />
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body data-page="signup" data-minimal-shell="true" class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Auth Header -->
+    <header class="w-full border-b border-outline-variant bg-surface py-gutter-lg px-gutter-md lg:px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-3 items-center">
+        <a href="home.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors justify-self-start">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Back to Store</span>
+        </a>
+        <a href="home.html" class="inline-flex items-center gap-2.5 font-headline text-headline-sm lg:text-headline-md text-on-surface tracking-wide justify-self-center whitespace-nowrap"><img src="images/lg-monogram-sm.png" alt="LG" class="w-7 h-7 object-contain bg-surface border border-outline-variant/60 shrink-0" /><span>LIBAS GALLERY</span></a>
+        <div class="justify-self-end">
+          <a href="catalog.html" class="font-label text-label-md uppercase text-on-surface-variant hover:text-on-surface transition-colors">Catalog</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-section">
+      <div class="lg-panel-enter w-full max-w-md bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <p class="font-label text-label-md uppercase text-secondary">Customer Account</p>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Create Account</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Save your delivery address, preferred cut length, and order history.
+          </p>
+        </div>
+
+        <form onsubmit="handleSignUp(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">Full name</span>
+            <input id="signup-name" type="text" required placeholder="Your full name" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">Phone / WhatsApp</span>
+            <input id="signup-phone" type="tel" inputmode="tel" required placeholder="+92 3XX XXXXXXX" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">City / Town</span>
+            <input id="signup-city" type="text" list="pk-cities-list" placeholder="e.g. Lahore, Karachi, Hyderabad..." value="Lahore, Punjab" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+            <datalist id="pk-cities-list">
+              <option value="Lahore, Punjab"></option>
+              <option value="Karachi, Sindh"></option>
+              <option value="Islamabad, ICT"></option>
+              <option value="Rawalpindi, Punjab"></option>
+              <option value="Faisalabad, Punjab"></option>
+              <option value="Multan, Punjab"></option>
+              <option value="Peshawar, KP"></option>
+              <option value="Sialkot, Punjab"></option>
+              <option value="Gujranwala, Punjab"></option>
+              <option value="Quetta, Balochistan"></option>
+              <option value="Hyderabad, Sindh"></option>
+              <option value="Abbottabad, KP"></option>
+              <option value="Bahawalpur, Punjab"></option>
+              <option value="Gujrat, Punjab"></option>
+              <option value="Sargodha, Punjab"></option>
+              <option value="Sukkur, Sindh"></option>
+              <option value="Mardan, KP"></option>
+              <option value="Mirpur, AJK"></option>
+            </datalist>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">Street Address (Optional)</span>
+            <input id="signup-address" type="text" placeholder="House, street, sector or block" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-on-surface">Email address</span>
+            <input id="signup-email" type="email" required placeholder="you@example.com" inputmode="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-password" class="font-label text-label-md uppercase text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="signup-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" class="w-full bg-surface-container-lowest border border-outline-variant rounded-none pl-gutter-md pr-12 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+              <button type="button" onclick="togglePassword('signup-password', 'signup-eye')" aria-label="Toggle password visibility" class="absolute right-0 w-10 h-10 inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+                <span id="signup-eye" class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="signup-error" class="hidden font-body text-body-md text-error" role="alert"></p>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change mt-gutter-xs">
+            <span class="font-label text-label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <p class="text-center font-body text-body-md text-on-surface-variant pt-gutter-sm border-t border-outline-variant">
+          Already have an account?
+          <a href="sign%20in.html" class="text-on-surface font-semibold underline underline-offset-4 hover:text-secondary">Sign in</a>
+        </p>
+      </div>
+    </main>
+
+    <!-- Minimal Auth Footer -->
+    <footer class="py-gutter-lg px-gutter-md text-center border-t border-outline-variant">
+      <p class="font-label text-label-md uppercase text-on-surface-variant">
+        © 2026 Libas Gallery. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md border border-outline-variant">
+      <p id="toast-message" class="font-body text-body-md" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function getRedirectTarget() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('redirect') || 'history.html').trim();
+      return /^[a-zA-Z0-9_%-]+\.html(?:[?#].*)?$/.test(raw) ? raw : 'history.html';
+    }
+
+    function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input || !icon) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+    }
+
+    async function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const city = document.getElementById('signup-city').value;
+      const address = document.getElementById('signup-address').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const errEl = document.getElementById('signup-error');
+
+      if (password.length < 8) {
+        if (errEl) {
+          errEl.textContent = 'Password must be at least 8 characters long.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const result = await LibasStore.registerUser({
+        name,
+        phone,
+        city,
+        address,
+        email,
+        password
+      });
+
+      if (!result.ok) {
+        if (errEl) {
+          errEl.textContent = result.error;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      LibasStore.showToast('Account created! Welcome to Libas Gallery, ' + result.user.name + '.');
+      setTimeout(() => { window.location.href = getRedirectTarget(); }, 450);
+    }
+  </script>
+</body></html>

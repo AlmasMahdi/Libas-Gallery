@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation &amp; Invoice | Libas Gallery</title>
+  <meta name="description" content="Libas Gallery — Unstitched menswear suits in Wash & Wear, Egyptian Cotton, Latha, Winter Karandi & Boski delivered across Pakistan." />
+  <meta property="og:title" content="Libas Gallery — Unstitched Menswear Suits" />
+  <meta property="og:description" content="Shop 4–4.5 metre unstitched menswear suitings crafted for tailors across Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/lg-monogram-sm.png" />
+  <link rel="canonical" href="/invoice" />
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body id="top" data-page="invoice" class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Announcement Bar -->
+    <div class="no-print bg-primary text-on-primary py-gutter-sm px-gutter-md text-center">
+      <p id="announcement-text" class="font-label text-label-md tracking-wider">
+        Free delivery over PKR 10,000 · Cash on delivery across Pakistan
+      </p>
+    </div>
+
+    <!-- Sticky Site Navigation -->
+    <header class="no-print sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="w-full max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="LibasStore.openMobileMenu()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <a href="home.html" class="inline-flex items-center gap-2.5 font-headline text-headline-sm lg:text-headline-md text-on-surface tracking-wide whitespace-nowrap"><img src="images/lg-monogram-sm.png" alt="LG" class="w-7 h-7 object-contain bg-surface border border-outline-variant/60 shrink-0" /><span>LIBAS GALLERY</span></a>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="home.html#new-arrivals" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Shop</a>
+          <a href="home.html#shop-by-fabric" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Fabrics</a>
+          <a href="catalog.html" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Catalog</a>
+          <a href="home.html#shop-range" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Range</a>
+          <a href="home.html#our-story" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <button type="button" onclick="LibasStore.openSearch()" aria-label="Search fabrics" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">search</span>
+          </button>
+          <button type="button" data-account-trigger aria-expanded="false" onclick="LibasStore.toggleAccountMenu(this)" aria-label="Customer account" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">person</span>
+          </button>
+          <button id="bag-trigger" type="button" onclick="LibasStore.openBagDrawer()" aria-label="Shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span id="bag-count" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-label text-label-md items-center justify-center tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Missing / Unauthorized State -->
+      <section id="invoice-error" class="hidden max-w-3xl mx-auto px-gutter-md py-section text-center flex-col items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">receipt_long</span>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Invoice Unavailable</h1>
+        <p id="invoice-error-msg" class="font-body text-body-md text-on-surface-variant">
+          Please sign in or look up your order from Order History to view its invoice.
+        </p>
+        <div class="flex flex-wrap gap-gutter-sm justify-center">
+          <a href="history.html" class="bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary-container">Order History</a>
+          <a href="catalog.html" class="border border-primary text-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary">Browse Fabrics</a>
+        </div>
+      </section>
+
+      <section id="invoice-content" class="hidden lg-panel-enter max-w-4xl mx-auto px-gutter-md lg:px-page-margin py-section flex-col gap-gutter-xl">
+
+        <!-- Confirmation Header -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+          <p id="conf-order-id" class="font-label text-label-md uppercase text-secondary tracking-widest"></p>
+          <h1 id="conf-greeting" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"></h1>
+          <p id="conf-sms-note" class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty"></p>
+        </div>
+
+        <!-- Invoice Sheet -->
+        <div id="invoice-sheet" class="bg-surface-container-lowest border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+          <!-- Invoice Top Metadata -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/lg-monogram-sm.png" alt="LG Monogram" class="w-12 h-12 object-contain border border-outline-variant bg-surface shrink-0" />
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md text-on-surface">LIBAS GALLERY</span>
+                <span id="inv-doc-subtitle" class="font-label text-label-md uppercase text-on-surface-variant">Sales Invoice · Unstitched Menswear</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:items-end gap-gutter-xs">
+              <p id="inv-number" class="font-title text-title-md text-on-surface tabular-nums"></p>
+              <p id="inv-date" class="font-body text-body-md text-on-surface-variant tabular-nums"></p>
+              <span id="inv-payment" class="bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs font-label text-label-md uppercase"></span>
+            </div>
+          </div>
+
+          <!-- Customer & Dispatch Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pb-gutter-lg border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-label text-label-md uppercase text-secondary">Billed &amp; Shipped To</h2>
+              <p id="inv-customer-name" class="font-title text-title-md text-on-surface"></p>
+              <p id="inv-customer-address" class="font-body text-body-md text-on-surface-variant"></p>
+              <p id="inv-customer-city" class="font-body text-body-md text-on-surface-variant"></p>
+              <p id="inv-customer-phone" class="font-body text-body-md text-on-surface-variant tabular-nums"></p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-label text-label-md uppercase text-secondary">Dispatch &amp; Exchange</h2>
+              <p id="inv-courier" class="font-title text-title-md text-on-surface"></p>
+              <p id="inv-tracking" class="hidden font-body text-body-md text-primary tabular-nums"></p>
+              <p id="inv-eta" class="font-body text-body-md text-on-surface-variant"></p>
+              <p class="font-body text-body-md text-on-surface-variant">7-day exchange on unopened, uncut suits</p>
+              <p id="inv-note" class="font-body text-body-md text-on-surface-variant"></p>
+            </div>
+          </div>
+
+          <div id="inv-transfer-box" class="hidden bg-surface-container-low border border-outline-variant p-gutter-md flex-col gap-gutter-xs"></div>
+
+          <!-- Itemized Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant">
+                  <th class="pb-gutter-sm font-label text-label-md uppercase text-on-surface-variant">Fabric Article</th>
+                  <th class="pb-gutter-sm font-label text-label-md uppercase text-on-surface-variant">Cut &amp; Shade</th>
+                  <th class="pb-gutter-sm font-label text-label-md uppercase text-on-surface-variant text-center">Qty</th>
+                  <th class="pb-gutter-sm font-label text-label-md uppercase text-on-surface-variant text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="inv-items-body" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+
+          <!-- Totals -->
+          <div id="inv-totals-wrap" class="flex flex-col items-end gap-gutter-sm pt-gutter-lg border-t border-outline-variant">
+            <div class="w-full max-w-sm flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+              <span id="inv-subtotal" class="font-title text-title-md text-on-surface tabular-nums">PKR 0</span>
+            </div>
+            <div id="inv-discount-row" class="hidden w-full max-w-sm items-center justify-between">
+              <span id="inv-discount-label" class="font-body text-body-md text-secondary">Promo</span>
+              <span id="inv-discount" class="font-body text-body-md text-secondary tabular-nums">-PKR 0</span>
+            </div>
+            <div class="w-full max-w-sm flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-variant">Delivery</span>
+              <span id="inv-delivery" class="font-body text-body-md text-secondary tabular-nums">Free</span>
+            </div>
+            <div class="w-full max-w-sm flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <span id="inv-total-label" class="font-title text-title-md text-on-surface">Total</span>
+              <span id="inv-total" class="font-headline text-headline-md text-on-surface tabular-nums">PKR 0</span>
+            </div>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="no-print flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto">
+              <button id="inv-track-btn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-sm border border-primary text-primary px-gutter-lg py-gutter-md rounded-none uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                <span class="font-label text-label-lg">Track Order</span>
+              </button>
+              <button type="button" onclick="window.print()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-sm border border-outline-variant text-on-surface px-gutter-lg py-gutter-md rounded-none uppercase tracking-widest hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+                <span class="font-label text-label-lg">Print</span>
+              </button>
+              <button id="inv-slip-btn" type="button" onclick="togglePackingSlip()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-sm border border-outline-variant text-on-surface px-gutter-md py-gutter-md rounded-none uppercase tracking-widest hover:border-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Packing Slip Mode</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto">
+              <a href="history.html" class="flex-1 sm:flex-none inline-flex items-center justify-center border border-outline-variant text-on-surface px-gutter-lg py-gutter-md rounded-none uppercase tracking-widest hover:border-primary transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Order History</span>
+              </a>
+              <a href="home.html" class="flex-1 sm:flex-none inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest hover:bg-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Continue Shopping</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print bg-primary text-on-primary py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl pb-section border-b border-on-primary/15">
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Shop</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="catalog.html?category=wash-wear" class="hover:text-on-primary transition-colors">Wash &amp; Wear</a></li>
+              <li><a href="catalog.html?category=cotton" class="hover:text-on-primary transition-colors">Cotton &amp; Latha</a></li>
+              <li><a href="catalog.html?category=winter" class="hover:text-on-primary transition-colors">Winter Collection</a></li>
+              <li><a href="catalog.html?category=boski" class="hover:text-on-primary transition-colors">Boski-Finished</a></li>
+              <li><a href="home.html#new-arrivals" class="hover:text-on-primary transition-colors">New Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Company</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="home.html#our-story" class="hover:text-on-primary transition-colors">About Libas Gallery</a></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('guide')" class="hover:text-on-primary transition-colors text-left">Fabric Guide</button></li>
+              <li><a href="history.html" class="hover:text-on-primary transition-colors">Order History</a></li>
+              <li><a href="cart.html" class="hover:text-on-primary transition-colors">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Help</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('delivery')" class="hover:text-on-primary transition-colors text-left">Delivery</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('exchanges')" class="hover:text-on-primary transition-colors text-left">7-Day Exchanges</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('care')" class="hover:text-on-primary transition-colors text-left">How to Wash It</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('faqs')" class="hover:text-on-primary transition-colors text-left">FAQs</button></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Connect</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Instagram</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Facebook</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">WhatsApp Support</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-md uppercase text-on-primary-container">
+            © 2026 Libas Gallery. All rights reserved.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md uppercase text-on-primary-container">
+            <span>COD</span>
+            <span>JAZZCASH</span>
+            <span>EASYPAISA</span>
+            <span>BANK TRANSFER</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="no-print hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md border border-outline-variant">
+      <p id="toast-message" class="font-body text-body-md" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      async function renderInvoice() {
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get('order');
+        const errEl = document.getElementById('invoice-error');
+        const contentEl = document.getElementById('invoice-content');
+
+        if (!orderId) {
+          errEl.classList.remove('hidden');
+          errEl.classList.add('flex');
+          return;
+        }
+
+        const res = await LibasStore.fetchOrderById(orderId);
+        if (!res.ok || !res.order) {
+          document.getElementById('invoice-error-msg').textContent = res.error || 'Invoice not found or access denied.';
+          errEl.classList.remove('hidden');
+          errEl.classList.add('flex');
+          return;
+        }
+
+        const order = res.order;
+        errEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+        contentEl.classList.add('flex');
+
+        const firstName = String(order.customerName || 'Customer').split(/\s+/)[0];
+        document.title = 'Invoice #' + order.invoiceId + ' | Libas Gallery';
+
+        document.getElementById('conf-order-id').textContent = order.statusLabel + ' · #' + order.id;
+        document.getElementById('conf-greeting').textContent = 'Thank you, ' + firstName + '.';
+        document.getElementById('conf-sms-note').textContent =
+          'Your unstitched suits are packed in Libas Gallery presentation boxes. Updates will be sent to ' + order.phone + '.';
+
+        document.getElementById('inv-number').textContent = 'Invoice #' + order.invoiceId;
+        document.getElementById('inv-date').textContent = 'Date: ' + order.date;
+        const payStatusMap = {
+          cod_pending: 'COD · Pay on Delivery',
+          awaiting_verification: 'Transfer Pending Verification',
+          paid: 'Payment Verified'
+        };
+        document.getElementById('inv-payment').textContent = order.payment + (order.paymentStatus ? ' · ' + (payStatusMap[order.paymentStatus] || order.paymentStatus) : '');
+
+        document.getElementById('inv-customer-name').textContent = order.customerName;
+        document.getElementById('inv-customer-address').textContent = order.address;
+        document.getElementById('inv-customer-city').textContent = order.city;
+        document.getElementById('inv-customer-phone').textContent = order.phone;
+
+        document.getElementById('inv-courier').textContent = order.courier;
+        const trackEl = document.getElementById('inv-tracking');
+        if (trackEl && order.trackingNumber) {
+          trackEl.textContent = 'Tracking #: ' + order.trackingNumber;
+          trackEl.classList.remove('hidden');
+        }
+        document.getElementById('inv-eta').textContent = order.status === 'delivered'
+          ? 'Delivered'
+          : (order.status === 'cancelled' ? 'Order Cancelled' : 'Estimated Delivery: ' + order.estimatedDelivery);
+        document.getElementById('inv-note').textContent = 'Tailor Note: ' + (order.note || 'Standard Libas Gallery packaging');
+
+        document.getElementById('inv-items-body').innerHTML = (order.items || []).map((item) => [
+          '<tr>',
+          '  <td class="py-gutter-md pr-gutter-md">',
+          '    <a href="product_details.html?id=' + encodeURIComponent(item.slug) + '" class="font-title text-title-md text-on-surface hover:text-secondary transition-colors">' + LibasStore.escapeHtml(item.title) + '</a>',
+          '    <p class="font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(item.quality) + '</p>',
+          '  </td>',
+          '  <td class="py-gutter-md pr-gutter-md font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(item.cut + ' · ' + item.color) + '</td>',
+          '  <td class="py-gutter-md text-center font-body text-body-md text-on-surface tabular-nums">' + item.qty + '</td>',
+          '  <td class="py-gutter-md text-right font-title text-title-md text-on-surface tabular-nums whitespace-nowrap">' + LibasStore.formatPKR(item.price * item.qty) + '</td>',
+          '</tr>'
+        ].join('')).join('');
+
+        document.getElementById('inv-subtotal').textContent = LibasStore.formatPKR(order.subtotal);
+        document.getElementById('inv-delivery').textContent = order.delivery === 0 ? 'Free' : LibasStore.formatPKR(order.delivery);
+
+        const discRow = document.getElementById('inv-discount-row');
+        if (discRow) {
+          const hasDisc = Number(order.discount) > 0;
+          discRow.classList.toggle('hidden', !hasDisc);
+          discRow.classList.toggle('flex', hasDisc);
+          if (hasDisc) {
+            document.getElementById('inv-discount-label').textContent = 'Promo (' + order.promoCode + ')';
+            document.getElementById('inv-discount').textContent = '-' + LibasStore.formatPKR(order.discount);
+          }
+        }
+
+        let totalLabelText = 'Total';
+        if (order.paymentStatus === 'paid') {
+          totalLabelText = order.payment === 'Cash on Delivery' ? 'Paid on Delivery' : 'Paid (' + order.payment + ')';
+        } else if (order.payment === 'Cash on Delivery') {
+          totalLabelText = order.status === 'delivered' ? 'Paid on Delivery' : 'Payable on Delivery';
+        } else {
+          totalLabelText = 'Pending Verification (' + order.payment + (order.paymentReference ? ' · TID: ' + order.paymentReference : '') + ')';
+        }
+        document.getElementById('inv-total-label').textContent = totalLabelText;
+        document.getElementById('inv-total').textContent = LibasStore.formatPKR(order.total);
+
+        const transferBox = document.getElementById('inv-transfer-box');
+        if (transferBox) {
+          const settings = LibasStore.getSettings() || {};
+          const pa = settings.paymentAccounts || {};
+          let accountSummary = '';
+          if (order.payment === 'JazzCash' && pa.jazzcash && pa.jazzcash.number) {
+            accountSummary = (pa.jazzcash.title ? pa.jazzcash.title + ' · ' : '') + pa.jazzcash.number;
+          } else if (order.payment === 'Easypaisa' && pa.easypaisa && pa.easypaisa.number) {
+            accountSummary = (pa.easypaisa.title ? pa.easypaisa.title + ' · ' : '') + pa.easypaisa.number;
+          } else if (order.payment === 'Bank Transfer' && pa.bankTransfer && (pa.bankTransfer.accountNumber || pa.bankTransfer.iban)) {
+            accountSummary = [pa.bankTransfer.bankName, pa.bankTransfer.accountTitle, pa.bankTransfer.accountNumber, pa.bankTransfer.iban]
+              .filter(Boolean)
+              .join(' · ');
+          }
+          if (order.payment !== 'Cash on Delivery' && order.paymentStatus === 'awaiting_verification') {
+            transferBox.innerHTML = [
+              '<p class="font-label text-label-md uppercase text-secondary">Advance Payment Verification</p>',
+              '<p class="font-body text-body-md text-on-surface">Method: <strong>' + LibasStore.escapeHtml(order.payment) + '</strong>' +
+                (order.paymentReference ? ' · Submitted TID: <strong class="tabular-nums">' + LibasStore.escapeHtml(order.paymentReference) + '</strong>' : '') + '</p>',
+              accountSummary ? '<p class="font-body text-body-md text-on-surface-variant">Store Account: ' + LibasStore.escapeHtml(accountSummary) + '</p>' : '',
+              pa.instructions ? '<p class="font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(pa.instructions) + '</p>' : ''
+            ].join('');
+            transferBox.classList.remove('hidden');
+            transferBox.classList.add('flex');
+          } else {
+            transferBox.classList.add('hidden');
+            transferBox.classList.remove('flex');
+          }
+        }
+
+        document.getElementById('inv-track-btn').onclick = function () {
+          LibasStore.openTrackModal(order.id);
+        };
+
+        if (params.get('slip') === '1') {
+          window.togglePackingSlip(true);
+        }
+      }
+
+      window.togglePackingSlip = function (force) {
+        const totals = document.getElementById('inv-totals-wrap');
+        const subtitle = document.getElementById('inv-doc-subtitle');
+        const btn = document.getElementById('inv-slip-btn');
+        if (!totals || !subtitle) return;
+        const enableSlip = force !== undefined ? Boolean(force) : !totals.classList.contains('hidden');
+        totals.classList.toggle('hidden', enableSlip);
+        totals.classList.toggle('flex', !enableSlip);
+        subtitle.textContent = enableSlip
+          ? 'Warehouse Packing Slip · Unstitched Menswear'
+          : 'Sales Invoice · Unstitched Menswear';
+        if (btn) {
+          btn.querySelector('span').textContent = enableSlip ? 'Show Pricing Invoice' : 'Packing Slip Mode';
+        }
+      };
+
+      LibasStore.onReady(renderInvoice);
+    })();
+  </script>
+</body></html>

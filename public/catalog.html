@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Unstitched Fabrics | Libas Gallery</title>
+  <meta name="description" content="Libas Gallery — Unstitched menswear suits in Wash & Wear, Egyptian Cotton, Latha, Winter Karandi & Boski delivered across Pakistan." />
+  <meta property="og:title" content="Libas Gallery — Unstitched Menswear Suits" />
+  <meta property="og:description" content="Shop 4–4.5 metre unstitched menswear suitings crafted for tailors across Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/lg-monogram-sm.png" />
+  <link rel="canonical" href="/catalog" />
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Karla:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body id="top" data-page="catalog" class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Announcement Bar -->
+    <div class="bg-primary text-on-primary py-gutter-sm px-gutter-md text-center">
+      <p id="announcement-text" class="font-label text-label-md tracking-wider" data-design-text-token="label-md">
+        Free delivery over PKR 10,000 · Cash on delivery across Pakistan
+      </p>
+    </div>
+
+    <!-- Sticky Site Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="w-full max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="LibasStore.openMobileMenu()" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <a href="home.html" class="inline-flex items-center gap-2.5 font-headline text-headline-sm lg:text-headline-md text-on-surface tracking-wide whitespace-nowrap" data-design-text-token="headline-md"><img src="images/lg-monogram-sm.png" alt="LG" class="w-7 h-7 object-contain bg-surface border border-outline-variant/60 shrink-0" /><span>LIBAS GALLERY</span></a>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="home.html#new-arrivals" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change" data-design-text-token="label-md">Shop</a>
+          <a href="home.html#shop-by-fabric" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change" data-design-text-token="label-md">Fabrics</a>
+          <a href="catalog.html" class="lg-nav-link font-label text-label-md uppercase text-secondary border-b border-secondary pb-gutter-xs" data-design-text-token="label-md">Catalog</a>
+          <a href="home.html#shop-range" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change" data-design-text-token="label-md">Range</a>
+          <a href="home.html#our-story" class="lg-nav-link font-label text-label-md uppercase text-on-surface hover:text-secondary transition-colors duration-state-change" data-design-text-token="label-md">Our Story</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm relative">
+          <button type="button" onclick="LibasStore.openSearch()" aria-label="Search fabrics" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">search</span>
+          </button>
+          <button type="button" data-account-trigger aria-expanded="false" onclick="LibasStore.toggleAccountMenu(this)" aria-label="Customer account" class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">person</span>
+          </button>
+          <button id="bag-trigger" type="button" onclick="LibasStore.openBagDrawer()" aria-label="Shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span id="bag-count" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-label text-label-md items-center justify-center tabular-nums" data-design-text-token="label-md">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+
+        <!-- Catalog Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-xl">
+            <p class="font-label text-label-md uppercase text-secondary" data-design-text-token="label-md">The Full Shelf</p>
+            <h1 id="catalog-heading" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">All Unstitched Fabrics</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Every suit is packed in a Libas Gallery presentation box with full unstitched yardage.
+            </p>
+          </div>
+          <p id="catalog-count" role="status" aria-live="polite" class="font-label text-label-md uppercase text-on-surface-variant tabular-nums" data-design-text-token="label-md">
+            Loading articles...
+          </p>
+        </div>
+
+        <!-- Filter Tabs, Search & Sort Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md mb-gutter-xl">
+          <div id="catalog-tabs" role="tablist" aria-label="Filter by fabric category" class="flex flex-wrap items-center gap-gutter-md sm:gap-gutter-lg border-b border-outline-variant lg:border-b-0">
+            <button type="button" role="tab" data-cat="all" aria-selected="true" onclick="setCatalogCategory('all')" class="cat-tab pb-gutter-sm border-b-2 border-primary text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+              <span id="cat-label-all" class="font-label text-label-md">All (0)</span>
+            </button>
+            <button type="button" role="tab" data-cat="wash-wear" aria-selected="false" onclick="setCatalogCategory('wash-wear')" class="cat-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+              <span id="cat-label-wash-wear" class="font-label text-label-md">Wash &amp; Wear (0)</span>
+            </button>
+            <button type="button" role="tab" data-cat="winter" aria-selected="false" onclick="setCatalogCategory('winter')" class="cat-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+              <span id="cat-label-winter" class="font-label text-label-md">Winter (0)</span>
+            </button>
+            <button type="button" role="tab" data-cat="cotton" aria-selected="false" onclick="setCatalogCategory('cotton')" class="cat-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+              <span id="cat-label-cotton" class="font-label text-label-md">Cotton &amp; Latha (0)</span>
+            </button>
+            <button type="button" role="tab" data-cat="boski" aria-selected="false" onclick="setCatalogCategory('boski')" class="cat-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface uppercase tracking-widest transition-colors duration-state-change">
+              <span id="cat-label-boski" class="font-label text-label-md">Boski (0)</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm self-start lg:self-auto w-full lg:w-auto">
+            <label class="inline-flex items-center gap-1.5 font-label text-label-md uppercase text-on-surface-variant cursor-pointer mr-1">
+              <input id="in-stock-toggle" type="checkbox" onchange="setCatalogInStock(this.checked)" class="border-outline-variant text-primary focus:ring-0">
+              In Stock
+            </label>
+            <div class="relative flex-1 sm:w-56 lg:w-60">
+              <label for="catalog-search" class="sr-only">Filter fabrics by keyword</label>
+              <input id="catalog-search" type="search" oninput="setCatalogQuery(this.value)" placeholder="Filter articles..." class="w-full bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <label for="sort-select" class="font-label text-label-md uppercase text-on-surface-variant">Sort</label>
+              <select id="sort-select" onchange="setCatalogSort(this.value)" class="bg-surface-container-lowest border border-outline-variant rounded-none px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Product Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"></div>
+
+        <!-- Server Pagination Controls -->
+        <div id="catalog-pagination" class="hidden items-center justify-between pt-gutter-xl mt-gutter-xl border-t border-outline-variant">
+          <button id="cat-prev-btn" type="button" onclick="setCatalogPage(-1)" class="border border-primary text-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Previous</button>
+          <span id="cat-page-label" class="font-label text-label-md uppercase text-on-surface-variant tabular-nums">Page 1 of 1</span>
+          <button id="cat-next-btn" type="button" onclick="setCatalogPage(1)" class="border border-primary text-primary px-gutter-lg py-gutter-sm font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+        </div>
+
+        <!-- Empty Filter / Empty Catalog State -->
+        <div id="catalog-empty" class="hidden py-section bg-surface-container-low border border-outline-variant text-center px-gutter-lg flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">inventory_2</span>
+          <h2 id="empty-heading" class="font-headline text-headline-md text-on-surface">No fabrics matched your filter</h2>
+          <p id="empty-subtext" class="font-body text-body-md text-on-surface-variant max-w-md">
+            Try clearing your search keyword or switching back to all unstitched articles.
+          </p>
+          <div class="flex flex-wrap gap-gutter-sm justify-center">
+            <button id="empty-reset-btn" type="button" onclick="resetCatalogFilters()" class="bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary-container transition-colors">
+              Reset Filters
+            </button>
+            <a href="home.html#newsletter-email" class="border border-primary text-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors">
+              Get Release Alerts
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl pb-section border-b border-on-primary/15">
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Shop</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="catalog.html?category=wash-wear" class="hover:text-on-primary transition-colors">Wash &amp; Wear</a></li>
+              <li><a href="catalog.html?category=cotton" class="hover:text-on-primary transition-colors">Cotton &amp; Latha</a></li>
+              <li><a href="catalog.html?category=winter" class="hover:text-on-primary transition-colors">Winter Collection</a></li>
+              <li><a href="catalog.html?category=boski" class="hover:text-on-primary transition-colors">Boski-Finished</a></li>
+              <li><a href="home.html#new-arrivals" class="hover:text-on-primary transition-colors">New Arrivals</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Company</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><a href="home.html#our-story" class="hover:text-on-primary transition-colors">About Libas Gallery</a></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('guide')" class="hover:text-on-primary transition-colors text-left">Fabric Guide</button></li>
+              <li><a href="history.html" class="hover:text-on-primary transition-colors">Order History</a></li>
+              <li><a href="cart.html" class="hover:text-on-primary transition-colors">Shopping Bag</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Help</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('delivery')" class="hover:text-on-primary transition-colors text-left">Delivery</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('exchanges')" class="hover:text-on-primary transition-colors text-left">7-Day Exchanges</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('care')" class="hover:text-on-primary transition-colors text-left">How to Wash It</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('faqs')" class="hover:text-on-primary transition-colors text-left">FAQs</button></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-label text-label-md uppercase text-on-primary-container">Connect</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-primary-container">
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Instagram</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">Facebook</button></li>
+              <li><button type="button" onclick="LibasStore.openInfoModal('connect')" class="hover:text-on-primary transition-colors text-left">WhatsApp Support</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-md uppercase text-on-primary-container">
+            © 2026 Libas Gallery. All rights reserved.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-md uppercase text-on-primary-container">
+            <span>COD</span>
+            <span>JAZZCASH</span>
+            <span>EASYPAISA</span>
+            <span>BANK TRANSFER</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-primary text-on-primary px-gutter-lg py-gutter-md border border-outline-variant">
+      <p id="toast-message" class="font-body text-body-md" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const state = {
+        category: 'all',
+        query: '',
+        sort: 'featured',
+        inStock: false,
+        page: 1,
+        pages: 1,
+        limit: 12,
+        selectedColors: {},
+        productsCache: []
+      };
+
+      const CATEGORY_TITLES = {
+        all: 'All Unstitched Fabrics',
+        'wash-wear': 'Wash & Wear Suitings',
+        winter: 'Winter Collection',
+        cotton: 'Cotton & Latha',
+        boski: 'Boski-Finished Collection'
+      };
+
+      async function renderCatalog() {
+        const grid = document.getElementById('catalog-grid');
+        const empty = document.getElementById('catalog-empty');
+        const countEl = document.getElementById('catalog-count');
+        const headingEl = document.getElementById('catalog-heading');
+        if (!grid) return;
+
+        document.querySelectorAll('.cat-tab').forEach((btn) => {
+          const isActive = btn.dataset.cat === state.category;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.setAttribute('tabindex', isActive ? '0' : '-1');
+          btn.classList.toggle('border-primary', isActive);
+          btn.classList.toggle('text-on-surface', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-on-surface-variant', !isActive);
+        });
+
+        if (headingEl) {
+          headingEl.textContent = CATEGORY_TITLES[state.category] || 'All Unstitched Fabrics';
+        }
+
+        const res = await LibasStore.fetchProducts({
+          category: state.category,
+          q: state.query.trim(),
+          sort: state.sort,
+          inStock: state.inStock,
+          page: state.page,
+          limit: state.limit
+        });
+        const items = res.products || [];
+        state.productsCache = items;
+        state.page = Number(res.page) || 1;
+        state.pages = Number(res.pages) || 1;
+        const totalMatched = Number(res.total) || items.length;
+        const counts = res.counts || { all: totalMatched, 'wash-wear': 0, winter: 0, cotton: 0, boski: 0 };
+
+        const pagWrap = document.getElementById('catalog-pagination');
+        if (pagWrap) {
+          pagWrap.classList.toggle('hidden', state.pages <= 1);
+          pagWrap.classList.toggle('flex', state.pages > 1);
+          document.getElementById('cat-page-label').textContent = 'Page ' + state.page + ' of ' + state.pages;
+          document.getElementById('cat-prev-btn').disabled = state.page <= 1;
+          document.getElementById('cat-next-btn').disabled = state.page >= state.pages;
+        }
+
+        document.getElementById('cat-label-all').textContent = 'All (' + counts.all + ')';
+        document.getElementById('cat-label-wash-wear').textContent = 'Wash & Wear (' + (counts['wash-wear'] || 0) + ')';
+        document.getElementById('cat-label-winter').textContent = 'Winter (' + (counts.winter || 0) + ')';
+        document.getElementById('cat-label-cotton').textContent = 'Cotton & Latha (' + (counts.cotton || 0) + ')';
+        document.getElementById('cat-label-boski').textContent = 'Boski (' + (counts.boski || 0) + ')';
+
+        if (countEl) {
+          countEl.textContent = 'Showing ' + items.length + ' of ' + totalMatched + (totalMatched === 1 ? ' article' : ' articles');
+        }
+
+        if (items.length === 0) {
+          grid.innerHTML = '';
+          grid.classList.add('hidden');
+          if (empty) {
+            const noCatalogYet = counts.all === 0;
+            document.getElementById('empty-heading').textContent = noCatalogYet
+              ? 'No fabrics published yet'
+              : 'No fabrics matched your filter';
+            document.getElementById('empty-subtext').textContent = noCatalogYet
+              ? 'Publish your first Libas Gallery fabric article in the Admin Portal to show it here.'
+              : 'Try clearing your search keyword or switching back to all unstitched articles.';
+            document.getElementById('empty-reset-btn').classList.toggle('hidden', noCatalogYet);
+            empty.classList.remove('hidden');
+            empty.classList.add('flex');
+          }
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        if (empty) {
+          empty.classList.add('hidden');
+          empty.classList.remove('flex');
+        }
+
+        grid.innerHTML = items.map((p, idx) => {
+          const colors = p.colors || [];
+          const avail = colors.find((c) => Number(c.stock) > 0) || colors[0];
+          const activeColor = state.selectedColors[p.slug] || (avail ? avail.name : '');
+          const totalStock = colors.reduce((s, c) => s + (Number(c.stock) || 0), 0);
+          const badgeBg = p.badgeStyle === 'secondary' ? 'bg-secondary text-on-secondary' : 'bg-primary text-on-primary';
+          const imgUrl = (p.images && p.images[0]) || '';
+          const delayMs = (idx % 4) * 65;
+
+          const swatchesHtml = colors.map((c) => {
+            const isSel = c.name === activeColor;
+            return '<button type="button" onclick="window.__selectCatalogSwatch(\'' + LibasStore.escapeHtml(p.slug) + '\', \'' + LibasStore.escapeHtml(c.name) + '\')" title="' + LibasStore.escapeHtml(c.name) + '" aria-label="Select ' + LibasStore.escapeHtml(c.name) + '" data-cat-swatch="' + LibasStore.escapeHtml(p.slug) + '" class="lg-swatch w-3.5 h-3.5 rounded-full border ' + (isSel ? 'border-primary ring-1 ring-offset-2 ring-primary' : 'border-outline-variant hover:border-primary') + '" style="background-color:' + LibasStore.escapeHtml(c.hex || '#181715') + ';"></button>';
+          }).join('');
+
+          return [
+            '<article data-reveal data-reveal-delay="' + delayMs + '" class="catalog-card lg-card group flex flex-col justify-between bg-surface-container-lowest border border-outline-variant rounded-none overflow-hidden">',
+            '  <div>',
+            '    <a href="product_details.html?id=' + encodeURIComponent(p.slug) + '" class="block relative aspect-[3/4] bg-surface-container overflow-hidden">',
+            '      <img src="' + LibasStore.escapeHtml(imgUrl) + '" alt="' + LibasStore.escapeHtml(p.title + ' — ' + p.subtitle) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-image-reveal ease-image-reveal">',
+            p.badge ? '      <span class="absolute top-gutter-md left-gutter-md ' + badgeBg + ' px-gutter-sm py-gutter-xs font-label text-label-md uppercase">' + LibasStore.escapeHtml(p.badge) + '</span>' : '',
+            '    </a>',
+            '    <div class="p-gutter-md flex flex-col gap-gutter-xs">',
+            '      <span class="font-label text-label-md uppercase text-secondary">' + LibasStore.escapeHtml(p.quality) + '</span>',
+            '      <h2 class="font-headline text-headline-sm text-on-surface"><a href="product_details.html?id=' + encodeURIComponent(p.slug) + '" class="hover:text-secondary transition-colors">' + LibasStore.escapeHtml(p.title) + '</a></h2>',
+            '      <p class="font-body text-body-md text-on-surface-variant">' + LibasStore.escapeHtml(p.subtitle) + '</p>',
+            '      <p class="font-title text-title-md text-on-surface tabular-nums">' + LibasStore.formatPKR(p.price) + '</p>',
+            colors.length ? [
+              '      <div class="flex items-center gap-gutter-sm pt-gutter-xs">',
+              '        <div class="flex items-center gap-gutter-xs">' + swatchesHtml + '</div>',
+              '        <span data-cat-swatch-label="' + LibasStore.escapeHtml(p.slug) + '" class="font-body text-body-md text-on-surface-variant truncate">' + LibasStore.escapeHtml(activeColor) + '</span>',
+              '      </div>'
+            ].join('') : '',
+            '    </div>',
+            '  </div>',
+            '  <div class="px-gutter-md pb-gutter-md flex flex-col gap-gutter-xs">',
+            '    <button type="button" ' + (totalStock <= 0 ? 'disabled ' : '') + 'onclick="window.__addCatalogItem(\'' + LibasStore.escapeHtml(p.slug) + '\')" class="lg-btn-sheen w-full bg-primary text-on-primary py-gutter-sm px-gutter-md font-label text-label-lg uppercase hover:bg-primary-container transition-colors duration-state-change disabled:opacity-40 disabled:cursor-not-allowed">',
+            '      <span>' + (totalStock <= 0 ? 'Sold Out' : 'Add to Bag') + '</span>',
+            '    </button>',
+            '  </div>',
+            '</article>'
+          ].join('\n');
+        }).join('');
+        LibasStore.observeReveals(grid);
+      }
+
+      window.setCatalogCategory = function (cat) {
+        state.category = cat || 'all';
+        state.page = 1;
+        renderCatalog();
+      };
+
+      window.setCatalogQuery = function (q) {
+        state.query = q || '';
+        state.page = 1;
+        renderCatalog();
+      };
+
+      window.setCatalogSort = function (mode) {
+        state.sort = mode || 'featured';
+        state.page = 1;
+        renderCatalog();
+      };
+
+      window.setCatalogInStock = function (only) {
+        state.inStock = Boolean(only);
+        state.page = 1;
+        renderCatalog();
+      };
+
+      window.setCatalogPage = function (delta) {
+        const next = state.page + (delta || 0);
+        if (next < 1 || next > state.pages) return;
+        state.page = next;
+        renderCatalog();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.resetCatalogFilters = function () {
+        state.category = 'all';
+        state.query = '';
+        state.sort = 'featured';
+        state.inStock = false;
+        state.page = 1;
+        const searchEl = document.getElementById('catalog-search');
+        const sortEl = document.getElementById('sort-select');
+        const stockEl = document.getElementById('in-stock-toggle');
+        if (searchEl) searchEl.value = '';
+        if (sortEl) sortEl.value = 'featured';
+        if (stockEl) stockEl.checked = false;
+        renderCatalog();
+      };
+
+      window.__selectCatalogSwatch = function (slug, colorName) {
+        state.selectedColors[slug] = colorName;
+        document.querySelectorAll('[data-cat-swatch="' + slug + '"]').forEach((el) => {
+          const match = el.getAttribute('title') === colorName;
+          el.classList.toggle('border-primary', match);
+          el.classList.toggle('ring-1', match);
+          el.classList.toggle('ring-offset-2', match);
+          el.classList.toggle('ring-primary', match);
+          el.classList.toggle('border-outline-variant', !match);
+        });
+        document.querySelectorAll('[data-cat-swatch-label="' + slug + '"]').forEach((label) => {
+          label.textContent = colorName;
+        });
+      };
+
+      window.__addCatalogItem = function (slug) {
+        const product = state.productsCache.find((p) => p.slug === slug) || LibasStore.getProductById(slug);
+        if (!product) return;
+        const avail = (product.colors || []).find((c) => Number(c.stock) > 0) || (product.colors || [])[0];
+        const color = state.selectedColors[slug] || (avail ? avail.name : '');
+        LibasStore.addItemToCart({ id: product.slug, color, cut: product.defaultCut });
+      };
+
+      LibasStore.onReady(function () {
+        const params = new URLSearchParams(window.location.search);
+        const catParam = params.get('category');
+        const qParam = params.get('q');
+        if (catParam && CATEGORY_TITLES[catParam]) state.category = catParam;
+        if (qParam) {
+          state.query = qParam;
+          const searchEl = document.getElementById('catalog-search');
+          if (searchEl) searchEl.value = qParam;
+        }
+        renderCatalog();
+      });
+    })();
+  </script>
+</body></html>

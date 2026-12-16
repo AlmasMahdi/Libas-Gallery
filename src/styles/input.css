@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #invoice-sheet {
+    border-color: #CBC6BD !important;
+    padding: 16px !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Editorial Libas Gallery motion language */
+@keyframes lgFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lgModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lgDrawerRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lgDrawerLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lgToastUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lgHeroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.lg-hero-image {
+  animation: lgHeroKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.lg-hero-enter {
+  animation: lgFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lg-hero-enter-delay {
+  animation: lgFadeUp 760ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.lg-panel-enter {
+  animation: lgFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lg-modal-panel {
+  animation: lgModalIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lg-drawer-right {
+  animation: lgDrawerRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lg-drawer-left {
+  animation: lgDrawerLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lg-toast-enter {
+  animation: lgToastUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.lg-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+html.lg-anim [data-reveal].lg-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lg-card {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-card:hover {
+  transform: translateY(-3px);
+  border-color: #625F4C;
+  box-shadow: 0 12px 26px -14px rgba(24, 23, 21, 0.22);
+}
+
+.lg-swatch {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.lg-swatch:hover {
+  transform: scale(1.16);
+}
+
+.lg-nav-link {
+  position: relative;
+}
+
+.lg-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.lg-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.lg-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.lg-btn-sheen:hover::after {
+  left: 140%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-hero-image,
+  .lg-hero-enter,
+  .lg-hero-enter-delay,
+  .lg-panel-enter,
+  .lg-modal-panel,
+  .lg-drawer-right,
+  .lg-drawer-left,
+  .lg-toast-enter {
+    animation: none !important;
+  }
+  html.lg-anim [data-reveal],
+  .lg-card,
+  .lg-swatch,
+  .lg-nav-link::after,
+  .lg-btn-sheen::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

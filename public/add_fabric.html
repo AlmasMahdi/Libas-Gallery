@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fabric Editor — Libas Gallery Admin</title>
+  <link rel="icon" type="image/png" href="images/lg-favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Toast Banner -->
+  <div id="editor-toast" class="hidden fixed bottom-6 right-6 z-50 max-w-sm bg-inverse-surface text-inverse-on-surface px-5 py-3.5 text-sm border border-outline-variant shadow-lg" role="status" aria-live="polite"></div>
+
+  <!-- Auth Gate (When unauthenticated admin visits direct link) -->
+  <div id="editor-auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-surface">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant p-8 text-center space-y-5">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-secondary font-semibold">Protected Workspace</p>
+        <h1 class="font-display text-3xl text-primary mt-1">LIBAS GALLERY</h1>
+      </div>
+      <p id="gate-message" class="text-sm text-on-surface-variant">Checking administrator authorization...</p>
+      <a id="gate-login-link" href="admin_dashboard.html" class="hidden inline-block w-full bg-primary text-on-primary py-3 text-xs uppercase tracking-widest font-semibold hover:bg-primary-container transition-colors">
+        Sign In on Admin Dashboard
+      </a>
+    </div>
+  </div>
+
+  <!-- Editor Workspace -->
+  <div id="editor-workspace" class="hidden min-h-screen flex-col">
+    <!-- Top Header -->
+    <header class="bg-primary text-on-primary px-4 sm:px-8 py-4 border-b border-primary-container">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <a href="admin_dashboard.html" class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-secondary-container hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Admin Dashboard
+          </a>
+          <span class="text-outline">/</span>
+          <span class="inline-flex items-center gap-2 font-display text-xl tracking-wide">
+            <img src="images/lg-monogram-sm.png" alt="LG" class="w-6 h-6 object-contain bg-surface border border-outline-variant/60 shrink-0" />
+            <span>LIBAS GALLERY</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" id="save-draft-btn" class="border border-outline px-4 py-2 text-xs uppercase tracking-widest font-semibold text-on-primary hover:border-on-primary transition-colors">
+            Save Draft
+          </button>
+          <button type="button" id="publish-btn" class="bg-secondary hover:bg-secondary/90 text-on-secondary px-5 py-2 text-xs uppercase tracking-widest font-semibold transition-colors">
+            Publish Fabric
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline-variant pb-5">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-secondary font-semibold" id="editor-mode-label">New Catalog Article</p>
+          <h1 class="font-display text-3xl sm:text-4xl text-primary mt-1" id="editor-heading">Add Unstitched Fabric</h1>
+        </div>
+        <div id="edit-slug-pill" class="hidden text-xs uppercase tracking-wider px-3 py-1.5 bg-surface-container-low border border-outline-variant text-on-surface-variant"></div>
+      </div>
+
+      <p id="form-error-banner" class="hidden bg-error/10 border border-error text-error px-4 py-3 text-sm font-medium"></p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <!-- Left 2 Columns: Core Form -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- Basic Details -->
+          <section class="bg-surface-container-lowest border border-outline-variant p-6 space-y-5">
+            <h2 class="font-display text-2xl text-primary border-b border-outline-variant pb-3">Fabric Identity</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-title" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Article Name *</label>
+                <input id="f-title" type="text" required placeholder="e.g. Royal Boski Silk" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0" />
+              </div>
+              <div>
+                <label for="f-subtitle" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Fabric Subtitle *</label>
+                <input id="f-subtitle" type="text" required placeholder="e.g. Unstitched Suit · 4.5 Metres" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0" />
+              </div>
+              <div>
+                <label for="f-category" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Category *</label>
+                <select id="f-category" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0">
+                  <option value="wash-wear">Wash &amp; Wear</option>
+                  <option value="winter">Winter</option>
+                  <option value="cotton">Cotton &amp; Latha</option>
+                  <option value="boski">Boski</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-quality" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Quality Tier</label>
+                <select id="f-quality" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0">
+                  <option value="Premium Quality">Premium Quality</option>
+                  <option value="Signature Quality">Signature Quality</option>
+                  <option value="Value Quality">Value Quality</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label for="f-shortNote" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Short Spec Note (Card Highlight)</label>
+                <input id="f-shortNote" type="text" maxlength="120" placeholder="e.g. Crease-resistant drape · All-season weight" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0" />
+              </div>
+              <div>
+                <label for="f-badge" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Badge (Optional)</label>
+                <input id="f-badge" type="text" maxlength="40" placeholder="e.g. New Arrival" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-description" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Editorial Description</label>
+              <textarea id="f-description" rows="4" placeholder="Describe yarn finish, handfeel, drape, and seasonal suitability..." class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm focus:border-primary focus:ring-0"></textarea>
+            </div>
+          </section>
+
+          <!-- Shades & Inventory -->
+          <section class="bg-surface-container-lowest border border-outline-variant p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <div>
+                <h2 class="font-display text-2xl text-primary">Colour Shades &amp; Stock *</h2>
+                <p class="text-xs text-on-surface-variant mt-0.5">Stock decrements atomically per shade during checkout</p>
+              </div>
+              <button type="button" id="add-shade-btn" class="inline-flex items-center gap-1.5 border border-outline-variant px-3.5 py-2 text-xs uppercase tracking-wider font-semibold hover:border-primary">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                Add Shade
+              </button>
+            </div>
+            <div id="shades-container" class="space-y-3"></div>
+          </section>
+
+          <!-- Cuts, Specifications & Tailoring Notes -->
+          <section class="bg-surface-container-lowest border border-outline-variant p-6 space-y-5">
+            <h2 class="font-display text-2xl text-primary border-b border-outline-variant pb-3">Cut Lengths &amp; Loom Specs</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <span class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-2">Available Cut Lengths</span>
+                <div class="flex flex-wrap gap-4 text-sm">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" name="cut-opt" value="4.0 Metres" class="border-outline-variant text-primary focus:ring-0" checked />
+                    4.0 Metres
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" name="cut-opt" value="4.5 Metres" class="border-outline-variant text-primary focus:ring-0" checked />
+                    4.5 Metres
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" name="cut-opt" value="5.0 Metres" class="border-outline-variant text-primary focus:ring-0" />
+                    5.0 Metres
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label for="f-defaultCut" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Default Selected Cut</label>
+                <select id="f-defaultCut" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0">
+                  <option value="4.5 Metres">4.5 Metres</option>
+                  <option value="4.0 Metres">4.0 Metres</option>
+                  <option value="5.0 Metres">5.0 Metres</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 border-t border-outline-variant">
+              <div>
+                <label for="f-adj-45" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">4.5 Metres Surcharge (PKR, Optional)</label>
+                <input id="f-adj-45" type="number" step="50" value="0" placeholder="0" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0" />
+              </div>
+              <div>
+                <label for="f-adj-50" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">5.0 Metres Surcharge (PKR, Optional)</label>
+                <input id="f-adj-50" type="number" step="50" value="0" placeholder="0" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="f-width" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Pana / Width</label>
+                <input id="f-width" type="text" value="56 inches" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0" />
+              </div>
+              <div>
+                <label for="f-weight" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Fabric Weight (GSM)</label>
+                <input id="f-weight" type="text" placeholder="e.g. 185 GSM" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0" />
+              </div>
+              <div>
+                <label for="f-packaging" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Packaging</label>
+                <input id="f-packaging" type="text" value="Libas Gallery presentation box" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="f-tailor" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Tailor Notes (One per line)</label>
+                <textarea id="f-tailor" rows="3" placeholder="Pre-shrink before stitching&#10;Recommended collar bukram medium" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0"></textarea>
+              </div>
+              <div>
+                <label for="f-care" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Care Instructions (One per line)</label>
+                <textarea id="f-care" rows="3" placeholder="Cold hand wash or gentle cycle&#10;Dry in shade, warm iron inside out" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0"></textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Pricing, Imagery, Placement & Preview -->
+        <div class="space-y-6">
+
+          <!-- Pricing & Storefront Placements -->
+          <section class="bg-surface-container-lowest border border-outline-variant p-6 space-y-4">
+            <h2 class="font-display text-2xl text-primary border-b border-outline-variant pb-3">Pricing &amp; Merchandising</h2>
+            <div>
+              <label for="f-price" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Suit Price (PKR) *</label>
+              <input id="f-price" type="number" required min="1" step="10" placeholder="e.g. 4800" class="w-full bg-surface border border-outline-variant px-3.5 py-2.5 text-sm font-semibold focus:border-primary focus:ring-0" />
+            </div>
+            <div>
+              <label for="f-badgeStyle" class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant mb-1.5">Badge Accent</label>
+              <select id="f-badgeStyle" class="w-full bg-surface border border-outline-variant px-3.5 py-2 text-sm focus:border-primary focus:ring-0">
+                <option value="primary">Charcoal (#181715)</option>
+                <option value="secondary">Olive Khaki (#625F4C)</option>
+              </select>
+            </div>
+            <div class="pt-2 space-y-2.5 text-sm">
+              <span class="block text-xs uppercase tracking-wider font-semibold text-on-surface-variant">Home Page Sections</span>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="f-new-arrival" type="checkbox" class="border-outline-variant text-primary focus:ring-0" checked />
+                New Arrivals
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="f-best-seller" type="checkbox" class="border-outline-variant text-primary focus:ring-0" />
+                Best Seller
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="f-curator-pick" type="checkbox" class="border-outline-variant text-primary focus:ring-0" />
+                Curator's Pick
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="f-spotlight" type="checkbox" class="border-outline-variant text-primary focus:ring-0" />
+                Featured Spotlight
+              </label>
+            </div>
+          </section>
+
+          <!-- Fabric Photography -->
+          <section class="bg-surface-container-lowest border border-outline-variant p-6 space-y-4">
+            <h2 class="font-display text-2xl text-primary border-b border-outline-variant pb-3">Fabric Imagery *</h2>
+
+            <div>
+              <label for="image-file-input" class="block border border-dashed border-outline hover:border-primary p-4 text-center cursor-pointer transition-colors bg-surface">
+                <span class="material-symbols-outlined text-2xl text-secondary">upload_file</span>
+                <span class="block text-xs uppercase tracking-widest font-semibold text-primary mt-1">Upload Fabric Photo</span>
+                <span class="block text-[11px] text-outline mt-0.5">JPG, PNG, or WebP (max 5 MB)</span>
+              </label>
+              <input id="image-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            </div>
+
+            <div class="flex gap-2">
+              <input id="image-url-input" type="text" placeholder="Or paste https:// or /images/... path" class="flex-1 bg-surface border border-outline-variant px-3 py-2 text-xs focus:border-primary focus:ring-0" />
+              <button type="button" id="add-image-url-btn" class="border border-outline-variant px-3 py-2 text-xs uppercase tracking-wider font-semibold hover:border-primary">Add</button>
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="block text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold">Quick-Pick Studio Assets</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-studio-img="/images/lg-fabric-boski.jpg" class="flex items-center gap-2 border border-outline-variant p-1.5 text-left text-xs hover:border-primary transition-colors">
+                  <img src="images/lg-fabric-boski.jpg" alt="Boski" class="w-7 h-7 object-cover shrink-0" />
+                  <span class="truncate">Boski</span>
+                </button>
+                <button type="button" data-studio-img="/images/lg-fabric-wash-wear.jpg" class="flex items-center gap-2 border border-outline-variant p-1.5 text-left text-xs hover:border-primary transition-colors">
+                  <img src="images/lg-fabric-wash-wear.jpg" alt="Wash &amp; Wear" class="w-7 h-7 object-cover shrink-0" />
+                  <span class="truncate">Wash &amp; Wear</span>
+                </button>
+                <button type="button" data-studio-img="/images/lg-fabric-cotton.jpg" class="flex items-center gap-2 border border-outline-variant p-1.5 text-left text-xs hover:border-primary transition-colors">
+                  <img src="images/lg-fabric-cotton.jpg" alt="Cotton" class="w-7 h-7 object-cover shrink-0" />
+                  <span class="truncate">Cotton</span>
+                </button>
+                <button type="button" data-studio-img="/images/lg-fabric-latha.jpg" class="flex items-center gap-2 border border-outline-variant p-1.5 text-left text-xs hover:border-primary transition-colors">
+                  <img src="images/lg-fabric-latha.jpg" alt="Latha" class="w-7 h-7 object-cover shrink-0" />
+                  <span class="truncate">Latha</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="images-list" class="grid grid-cols-2 gap-3"></div>
+          </section>
+
+          <!-- Live Card Preview -->
+          <section class="bg-surface-container-lowest border border-outline-variant p-6 space-y-4">
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-secondary font-semibold">Live Storefront Preview</span>
+            <div class="border border-outline-variant bg-surface-container-lowest">
+              <div class="relative aspect-[4/5] bg-surface-container flex items-center justify-center overflow-hidden">
+                <img id="preview-img" src="" alt="" class="hidden w-full h-full object-cover" />
+                <span id="preview-placeholder" class="text-xs uppercase tracking-widest text-outline">No Photo Selected</span>
+                <span id="preview-badge" class="hidden absolute top-3 left-3 bg-primary text-on-primary px-2.5 py-1 text-[10px] uppercase tracking-widest font-semibold"></span>
+              </div>
+              <div class="p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 id="preview-title" class="font-display text-xl text-primary leading-tight">Article Name</h3>
+                    <p id="preview-subtitle" class="text-xs text-on-surface-variant mt-0.5">Fabric Subtitle</p>
+                  </div>
+                  <p id="preview-price" class="text-sm font-semibold text-primary whitespace-nowrap">PKR 0</p>
+                </div>
+                <div id="preview-swatches" class="flex items-center gap-1.5 pt-1"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const params = new URLSearchParams(window.location.search);
+      const editSlug = (params.get('id') || params.get('slug') || '').trim().toLowerCase();
+
+      const state = {
+        images: [],
+        shades: [{ name: '', hex: '#181715', sku: '', stock: 10 }],
+        isSaving: false
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, isError) {
+        const el = document.getElementById('editor-toast');
+        el.textContent = msg;
+        el.classList.remove('hidden', 'bg-inverse-surface', 'bg-error');
+        el.classList.add(isError ? 'bg-error' : 'bg-inverse-surface');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.add('hidden'), 3800);
+      }
+
+      function showError(msg) {
+        const banner = document.getElementById('form-error-banner');
+        if (!msg) {
+          banner.classList.add('hidden');
+          banner.textContent = '';
+          return;
+        }
+        banner.textContent = msg;
+        banner.classList.remove('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      async function apiFetch(url, options) {
+        const opts = Object.assign({ credentials: 'same-origin' }, options || {});
+        if (opts.body && typeof opts.body === 'object' && !(opts.body instanceof FormData)) {
+          opts.headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+          opts.body = JSON.stringify(opts.body);
+        }
+        const res = await fetch(url, opts);
+        let data = {};
+        try { data = await res.json(); } catch (e) { data = {}; }
+        if (!res.ok) {
+          const err = new Error(data.error || ('Request failed (' + res.status + ')'));
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      }
+
+      function renderShades() {
+        const container = document.getElementById('shades-container');
+        container.innerHTML = state.shades.map((s, idx) => `
+          <div class="grid grid-cols-12 gap-2.5 items-center bg-surface border border-outline-variant p-3" data-shade-row="${idx}">
+            <div class="col-span-12 sm:col-span-4">
+              <label class="block text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Shade Name</label>
+              <input type="text" data-shade-field="name" data-idx="${idx}" value="${esc(s.name)}" placeholder="e.g. Charcoal Black" class="w-full bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 text-sm focus:border-primary focus:ring-0" />
+            </div>
+            <div class="col-span-3 sm:col-span-2">
+              <label class="block text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Swatch</label>
+              <input type="color" data-shade-field="hex" data-idx="${idx}" value="${esc(s.hex || '#181715')}" class="w-full h-9 p-0.5 bg-surface-container-lowest border border-outline-variant cursor-pointer" />
+            </div>
+            <div class="col-span-5 sm:col-span-3">
+              <label class="block text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">SKU</label>
+              <input type="text" data-shade-field="sku" data-idx="${idx}" value="${esc(s.sku)}" placeholder="LG-BOS-01" class="w-full bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 text-sm focus:border-primary focus:ring-0" />
+            </div>
+            <div class="col-span-4 sm:col-span-2">
+              <label class="block text-[10px] uppercase tracking-wider text-on-surface-variant mb-1">Stock</label>
+              <input type="number" min="0" data-shade-field="stock" data-idx="${idx}" value="${esc(s.stock)}" class="w-full bg-surface-container-lowest border border-outline-variant px-2.5 py-1.5 text-sm focus:border-primary focus:ring-0" />
+            </div>
+            <div class="col-span-12 sm:col-span-1 text-right sm:pt-4">
+              <button type="button" data-remove-shade="${idx}" class="text-outline hover:text-error p-1" title="Remove shade">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+        updatePreview();
+      }
+
+      function renderImages() {
+        const list = document.getElementById('images-list');
+        if (state.images.length === 0) {
+          list.innerHTML = '<p class="col-span-2 text-xs text-outline py-2">No images added yet. Upload a fabric photo or paste an HTTPS URL above.</p>';
+        } else {
+          list.innerHTML = state.images.map((url, idx) => `
+            <div class="border border-outline-variant bg-surface p-1.5 space-y-1.5">
+              <div class="aspect-square bg-surface-container overflow-hidden">
+                <img src="${esc(url)}" alt="Fabric image ${idx + 1}" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                ${idx === 0 ? '<span class="text-secondary font-semibold uppercase tracking-wider">Primary</span>' : '<button type="button" data-primary-img="' + idx + '" class="underline text-on-surface-variant hover:text-primary">Set Primary</button>'}
+                <button type="button" data-remove-img="${idx}" class="text-error hover:underline">Remove</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        updatePreview();
+      }
+
+      function updatePreview() {
+        const title = document.getElementById('f-title').value.trim() || 'Article Name';
+        const subtitle = document.getElementById('f-subtitle').value.trim() || 'Fabric Subtitle';
+        const price = Number(document.getElementById('f-price').value) || 0;
+        const badge = document.getElementById('f-badge').value.trim();
+        const badgeStyle = document.getElementById('f-badgeStyle').value;
+
+        document.getElementById('preview-title').textContent = title;
+        document.getElementById('preview-subtitle').textContent = subtitle;
+        document.getElementById('preview-price').textContent = 'PKR ' + Math.round(price).toLocaleString('en-PK');
+
+        const badgeEl = document.getElementById('preview-badge');
+        badgeEl.textContent = badge;
+        badgeEl.classList.toggle('hidden', !badge);
+        badgeEl.classList.toggle('bg-primary', badgeStyle !== 'secondary');
+        badgeEl.classList.toggle('bg-secondary', badgeStyle === 'secondary');
+
+        const imgEl = document.getElementById('preview-img');
+        const phEl = document.getElementById('preview-placeholder');
+        if (state.images[0]) {
+          imgEl.src = state.images[0];
+          imgEl.classList.remove('hidden');
+          phEl.classList.add('hidden');
+        } else {
+          imgEl.removeAttribute('src');
+          imgEl.classList.add('hidden');
+          phEl.classList.remove('hidden');
+        }
+
+        document.getElementById('preview-swatches').innerHTML = state.shades
+          .filter((s) => s.name || s.hex)
+          .map((s) => '<span class="w-4 h-4 rounded-full border border-outline-variant inline-block" title="' + esc(s.name) + '" style="background-color:' + esc(s.hex || '#181715') + '"></span>')
+          .join('');
+      }
+
+      async function uploadImageFile(file) {
+        const fd = new FormData();
+        fd.append('image', file);
+        const data = await apiFetch('/api/admin/upload', { method: 'POST', body: fd });
+        if (data.url) {
+          state.images.push(data.url);
+          renderImages();
+          showToast('Image uploaded safely.');
+        }
+      }
+
+      function populateForm(product) {
+        document.getElementById('editor-mode-label').textContent = 'Editing MongoDB Record';
+        document.getElementById('editor-heading').textContent = 'Edit Fabric: ' + (product.title || '');
+        const slugPill = document.getElementById('edit-slug-pill');
+        slugPill.textContent = 'Slug: ' + product.slug + ' · ' + (product.status || 'published').toUpperCase();
+        slugPill.classList.remove('hidden');
+
+        document.getElementById('f-title').value = product.title || '';
+        document.getElementById('f-subtitle').value = product.subtitle || '';
+        document.getElementById('f-category').value = product.category || 'wash-wear';
+        document.getElementById('f-quality').value = product.quality || 'Premium Quality';
+        document.getElementById('f-shortNote').value = product.shortNote || '';
+        document.getElementById('f-badge').value = product.badge || '';
+        document.getElementById('f-badgeStyle').value = product.badgeStyle || 'primary';
+        document.getElementById('f-price').value = product.price || '';
+        document.getElementById('f-description').value = product.description || '';
+        document.getElementById('f-width').value = product.widthInches || '56 inches';
+        document.getElementById('f-weight').value = product.weightGsm || '';
+        document.getElementById('f-packaging').value = product.packaging || 'Libas Gallery presentation box';
+        document.getElementById('f-tailor').value = (product.tailorNotes || []).join('\n');
+        document.getElementById('f-care').value = (product.care || []).join('\n');
+        document.getElementById('f-new-arrival').checked = Boolean(product.isNewArrival);
+        document.getElementById('f-best-seller').checked = Boolean(product.isBestSeller);
+        document.getElementById('f-curator-pick').checked = Boolean(product.isCuratorPick);
+        document.getElementById('f-spotlight').checked = Boolean(product.isFeaturedSpotlight);
+
+        const cuts = Array.isArray(product.cuts) ? product.cuts : [];
+        document.querySelectorAll('input[name="cut-opt"]').forEach((cb) => {
+          cb.checked = cuts.includes(cb.value);
+        });
+        if (product.defaultCut) document.getElementById('f-defaultCut').value = product.defaultCut;
+        const adj = product.cutPriceAdjustments || {};
+        document.getElementById('f-adj-45').value = Number(adj['4.5 Metres']) || 0;
+        document.getElementById('f-adj-50').value = Number(adj['5.0 Metres']) || 0;
+
+        state.shades = (product.colors && product.colors.length)
+          ? product.colors.map((c) => ({ name: c.name, hex: c.hex || '#181715', sku: c.sku || '', stock: Number(c.stock) || 0 }))
+          : [{ name: '', hex: '#181715', sku: '', stock: 0 }];
+        state.images = Array.isArray(product.images) ? product.images.slice() : [];
+        renderShades();
+        renderImages();
+      }
+
+      async function saveFabric(status) {
+        if (state.isSaving) return;
+        showError('');
+
+        const cuts = Array.from(document.querySelectorAll('input[name="cut-opt"]:checked')).map((el) => el.value);
+        const colors = state.shades
+          .map((s) => ({
+            name: String(s.name || '').trim(),
+            hex: s.hex || '#181715',
+            sku: String(s.sku || '').trim(),
+            stock: Math.max(0, parseInt(s.stock, 10) || 0)
+          }))
+          .filter((s) => s.name);
+
+        const adj45 = Math.round(Number(document.getElementById('f-adj-45').value) || 0);
+        const adj50 = Math.round(Number(document.getElementById('f-adj-50').value) || 0);
+        const cutPriceAdjustments = {};
+        if (adj45 !== 0) cutPriceAdjustments['4.5 Metres'] = adj45;
+        if (adj50 !== 0) cutPriceAdjustments['5.0 Metres'] = adj50;
+
+        const payload = {
+          title: document.getElementById('f-title').value.trim(),
+          subtitle: document.getElementById('f-subtitle').value.trim(),
+          category: document.getElementById('f-category').value,
+          quality: document.getElementById('f-quality').value,
+          badge: document.getElementById('f-badge').value.trim(),
+          badgeStyle: document.getElementById('f-badgeStyle').value,
+          price: Number(document.getElementById('f-price').value),
+          shortNote: document.getElementById('f-shortNote').value.trim(),
+          description: document.getElementById('f-description').value.trim(),
+          cuts: cuts.length ? cuts : ['4.5 Metres'],
+          defaultCut: document.getElementById('f-defaultCut').value,
+          cutPriceAdjustments,
+          widthInches: document.getElementById('f-width').value.trim(),
+          weightGsm: document.getElementById('f-weight').value.trim(),
+          packaging: document.getElementById('f-packaging').value.trim(),
+          tailorNotes: document.getElementById('f-tailor').value.split('\n').map((s) => s.trim()).filter(Boolean),
+          care: document.getElementById('f-care').value.split('\n').map((s) => s.trim()).filter(Boolean),
+          colors,
+          images: state.images.slice(),
+          isNewArrival: document.getElementById('f-new-arrival').checked,
+          isBestSeller: document.getElementById('f-best-seller').checked,
+          isCuratorPick: document.getElementById('f-curator-pick').checked,
+          isFeaturedSpotlight: document.getElementById('f-spotlight').checked,
+          status
+        };
+
+        if (!payload.title || !payload.subtitle) {
+          return showError('Please enter both the article name and fabric subtitle.');
+        }
+        if (!Number.isFinite(payload.price) || payload.price <= 0) {
+          return showError('Please enter a valid price in PKR.');
+        }
+        if (payload.colors.length === 0) {
+          return showError('Please add at least one named colour shade.');
+        }
+        if (payload.images.length === 0) {
+          return showError('Please upload or add at least one fabric photo.');
+        }
+
+        state.isSaving = true;
+        try {
+          if (editSlug) {
+            await apiFetch('/api/admin/products/' + encodeURIComponent(editSlug), { method: 'PUT', body: payload });
+            showToast('Fabric updated successfully.');
+          } else {
+            const res = await apiFetch('/api/admin/products', { method: 'POST', body: payload });
+            showToast(status === 'draft' ? 'Fabric saved as draft.' : 'Fabric published to storefront.');
+            if (res.product && res.product.slug) {
+              setTimeout(() => { window.location.href = 'admin_dashboard.html'; }, 700);
+              return;
+            }
+          }
+          setTimeout(() => { window.location.href = 'admin_dashboard.html'; }, 700);
+        } catch (err) {
+          showError(err.message || 'Could not save fabric.');
+        } finally {
+          state.isSaving = false;
+        }
+      }
+
+      async function init() {
+        try {
+          const status = await apiFetch('/api/admin/status');
+          if (!status.authenticated) {
+            document.getElementById('gate-message').textContent = status.needsSetup
+              ? 'First-run owner setup is required before adding fabrics.'
+              : 'Administrator sign-in is required to edit catalog fabrics.';
+            document.getElementById('gate-login-link').classList.remove('hidden');
+            return;
+          }
+
+          document.getElementById('editor-auth-gate').classList.add('hidden');
+          document.getElementById('editor-auth-gate').classList.remove('flex');
+          document.getElementById('editor-workspace').classList.remove('hidden');
+          document.getElementById('editor-workspace').classList.add('flex');
+
+          if (editSlug) {
+            const data = await apiFetch('/api/admin/products/' + encodeURIComponent(editSlug));
+            populateForm(data.product);
+          } else {
+            renderShades();
+            renderImages();
+          }
+        } catch (err) {
+          document.getElementById('gate-message').textContent = err.message || 'Authorization failed.';
+          document.getElementById('gate-login-link').classList.remove('hidden');
+        }
+      }
+
+      // Live preview listeners
+      ['f-title', 'f-subtitle', 'f-price', 'f-badge', 'f-badgeStyle'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updatePreview);
+      });
+
+      // Shade edits & removals
+      document.getElementById('shades-container').addEventListener('input', (e) => {
+        const input = e.target;
+        const field = input.dataset.shadeField;
+        const idx = Number(input.dataset.idx);
+        if (!field || Number.isNaN(idx) || !state.shades[idx]) return;
+        state.shades[idx][field] = field === 'stock' ? Math.max(0, parseInt(input.value, 10) || 0) : input.value;
+        updatePreview();
+      });
+
+      document.getElementById('shades-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-remove-shade]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.removeShade);
+        if (state.shades.length <= 1) {
+          return showToast('At least one shade row is required.', true);
+        }
+        state.shades.splice(idx, 1);
+        renderShades();
+      });
+
+      document.getElementById('add-shade-btn').addEventListener('click', () => {
+        state.shades.push({ name: '', hex: '#625F4C', sku: '', stock: 10 });
+        renderShades();
+      });
+
+      // Image upload & URL list
+      document.getElementById('image-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          await uploadImageFile(file);
+        } catch (err) {
+          showToast(err.message || 'Image upload failed.', true);
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('add-image-url-btn').addEventListener('click', () => {
+        const input = document.getElementById('image-url-input');
+        const url = input.value.trim();
+        if (!/^https?:\/\//i.test(url) && !url.startsWith('/images/') && !url.startsWith('/uploads/')) {
+          return showToast('Enter a valid https:// URL or /images/ path.', true);
+        }
+        state.images.push(url);
+        input.value = '';
+        renderImages();
+      });
+
+      document.querySelectorAll('button[data-studio-img]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.studioImg;
+          if (!state.images.includes(src)) {
+            state.images.push(src);
+            renderImages();
+          }
+          showToast('Added Libas Gallery studio photo.');
+        });
+      });
+
+      document.getElementById('images-list').addEventListener('click', (e) => {
+        const rm = e.target.closest('button[data-remove-img]');
+        if (rm) {
+          state.images.splice(Number(rm.dataset.removeImg), 1);
+          renderImages();
+          return;
+        }
+        const pri = e.target.closest('button[data-primary-img]');
+        if (pri) {
+          const idx = Number(pri.dataset.primaryImg);
+          const picked = state.images.splice(idx, 1)[0];
+          state.images.unshift(picked);
+          renderImages();
+        }
+      });
+
+      document.getElementById('save-draft-btn').addEventListener('click', () => saveFabric('draft'));
+      document.getElementById('publish-btn').addEventListener('click', () => saveFabric('published'));
+
+      init();
+    })();
+  </script>
+</body>
+</html>
